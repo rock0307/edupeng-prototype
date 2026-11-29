@@ -124,6 +124,8 @@
         .user-profile { display: flex; align-items: center; gap: 10px; }
         .user-badge { width: 34px; height: 34px; border-radius: 50%; background: var(--actor-a); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: bold; border: 1px solid var(--primary); flex-shrink: 0; }
         .btn-logout { padding: 6px 10px; font-size: 0.8rem; background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); border-radius: 6px; cursor: pointer; }
+        .btn-api-set { padding: 6px 10px; font-size: 0.8rem; background: var(--warning-bg); color: var(--warning-text); border: 1px solid var(--warning-border); border-radius: 6px; cursor: pointer; font-weight: bold; }
+        .btn-api-set.configured { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
 
         input, select, textarea { font-size: 16px !important; }
 
@@ -396,7 +398,7 @@
             #userIdDisplay { display: none !important; }
             .btn-auth { padding: 6px 8px; font-size: 0.75rem; white-space: nowrap; flex-shrink: 0; }
             .user-profile { gap: 4px; flex-shrink: 0; }
-            .btn-logout { padding: 6px 6px; font-size: 0.7rem; white-space: nowrap; flex-shrink: 0; }
+            .btn-logout, .btn-api-set { padding: 6px 6px; font-size: 0.7rem; white-space: nowrap; flex-shrink: 0; }
             .user-badge { width: 26px; height: 26px; font-size: 0.75rem; }
             #userName { font-size: 0.8rem !important; white-space: nowrap; max-width: 65px; overflow: hidden; text-overflow: ellipsis; }
             #btnDarkMode { padding: 4px 6px !important; font-size: 1rem; flex-shrink: 0; }
@@ -451,7 +453,7 @@
         }
     </style>
 </head>
-    <script type="module" src="./firebase-DB.js"></script>
+<script type="module" src="./firebase-DB.js"></script>
 <body>
 
     <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar()"></div>
@@ -465,7 +467,6 @@
             <div class="nav-item" onclick="nav('casual')" id="nav-casual">☕ 日常会話</div>
             <div class="nav-item" onclick="nav('business')" id="nav-business">💼 ビジネス会話</div>
             
-            <!-- TOPIK이 한국어 테스트 위로 이동됨 (지시사항 6) -->
             <div class="nav-category" id="cat-topik">📝 TOPIK</div>
             <div class="nav-item" onclick="nav('topik_integrated')" id="nav-topik-integrated">📖 TOPIK Ⅰ</div>
 
@@ -495,7 +496,6 @@
             <div class="top-controls" style="gap: 12px;">
                 <button class="btn-menu" onclick="toggleSidebar()">☰</button>
                 <span class="mobile-logo" onclick="nav('dashboard')">edupeng🐧</span>
-                <!-- 지시사항 1: 상단 TTS 속도조절 제거됨 -->
             </div>
             
             <div style="display: flex; align-items: center; gap: 8px;">
@@ -506,6 +506,7 @@
                         <button class="btn-control" onclick="openAuthModal('login')" title="ログイン / 会員登録" style="padding: 8px;">🔑</button>
                     </div>
                     <div class="user-profile" id="loggedInUI" style="display: none;">
+                        <button class="btn-api-set" id="btnOpenApiModal" onclick="openApiKeyModal()" title="個人Gemini APIキーを設定">🔑 API設定</button>
                         <div class="user-badge" id="userBadge">U</div>
                         <div style="display: flex; flex-direction: column; align-items: flex-start;">
                             <span id="userName" style="font-weight: 600; font-size: 0.9rem; line-height: 1;"></span>
@@ -522,9 +523,12 @@
             
             <!-- Admin Section -->
             <div id="admin_panel" class="section">
-                <div class="header">
-                    <h1 id="admin-title">👥 会員管理記録</h1>
-                    <p id="admin-sub">全会員の学習状況を確認・管理できます。</p>
+                <div class="header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                    <div>
+                        <h1 id="admin-title">👥 会員管理記録</h1>
+                        <p id="admin-sub">全会員の学習状況とAPI登録状況を確認・管理できます。</p>
+                    </div>
+                    <button class="btn-control" onclick="renderAdminPanel()" style="font-weight: bold;">🔄 最新情報に更新</button>
                 </div>
                 <div class="table-responsive">
                     <table class="vocab-table" id="adminUsersTable"></table>
@@ -644,7 +648,12 @@
                     </div>
                     
                     <div style="margin-bottom: 24px; display: flex; gap: 12px;" id="filterContainer">
-                        <select id="levelFilter" class="filter-select" onchange="renderCourses()" style="min-width: 140px; padding:8px; border-radius:6px; border:1px solid var(--border);"></select>
+                        <select id="levelFilter" class="filter-select" onchange="renderCourses()" style="min-width: 140px; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--card-bg); color:var(--text-main);">
+                            <option value="all">全レベル</option>
+                            <option value="beginner">初級</option>
+                            <option value="intermediate">中級</option>
+                            <option value="advanced">上級</option>
+                        </select>
                     </div>
                     <div class="grid" id="courseGrid"></div>
                 </div>
@@ -819,7 +828,7 @@
                                     <div class="score-number" id="ai-score-vocab">0</div>
                                 </div>
                                 <div class="score-card-box exp-score">
-                                    <div class="score-label" id="ai-score-lbl-exp">表現스코어</div>
+                                    <div class="score-label" id="ai-score-lbl-exp">表現スコア</div>
                                     <div class="score-number" id="ai-score-exp">0</div>
                                 </div>
                             </div>
@@ -844,7 +853,6 @@
                     <p id="topik-integrated-sub">リスニングとリーディング領域を選択して模擬試験を進めてください。</p>
                 </div>
 
-                <!-- 지시사항 8: 일본어 기반으로 언어 통일 (괄호 내 한국어 표기 제거) -->
                 <div class="topik-tabs">
                     <div class="topik-tab-btn active" id="tab-btn-listen" onclick="switchTopikTab('listen')">🎧 リスニング</div>
                     <div class="topik-tab-btn" id="tab-btn-read" onclick="switchTopikTab('read')">📖 リーディング</div>
@@ -874,7 +882,7 @@
                     <button class="btn-start" onclick="startTopikExam()" style="padding:14px; font-size:1.1rem;" id="btn-start-topik">試験スタート 🚀</button>
                 </div>
 
-                <!-- 퀴즈 풀이 영역 (초기에 완전히 숨겨둠) -->
+                <!-- 퀴즈 풀이 영역 -->
                 <div id="topik-quiz-section" style="display: none;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
                         <span id="topik-progress" style="font-weight:bold; color:var(--text-muted);">進行度: 1 / -- 問</span>
@@ -882,17 +890,12 @@
                     </div>
                     <div class="topik-progress-bar-container"><div id="topik-progress-bar" class="topik-progress-bar"></div></div>
                     
-                    <!-- 지시사항 3: 문제 진행도 아래 문제 표시 제거됨 -->
-                    <!-- <div id="topik-question-meta" style="font-weight:bold; color:var(--primary); margin-bottom: 12px;"></div> (삭제됨) -->
-                    
                     <div style="display:flex; gap:12px; align-items:flex-start; margin-bottom: 24px;">
                         <div id="topik-question-text" class="topik-question-text" style="flex:1; margin-bottom: 0;">問題本文</div>
                         
                         <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
-                            <!-- 지시사항 4: 문제 북마크 기능 버튼 -->
                             <button id="btn-topik-bookmark" class="btn-icon" style="flex-shrink:0; background:var(--bg-color); color:var(--text-muted); border:1px solid var(--border); width:48px; height:48px; font-size:1.4rem;" onclick="toggleTopikBookmark()" title="問題を保存する">🔖</button>
                             
-                            <!-- 지시사항 1: 상단에 있던 TTS 스피드 조절을 문제 내부(듣기 전용)로 이동 -->
                             <div id="topik-tts-container" style="display:none; flex-direction:column; align-items:center; gap:4px;">
                                 <button id="btn-topik-tts" class="btn-icon" style="flex-shrink:0; background:var(--primary); color:white; border:none; width:48px; height:48px; font-size:1.4rem;" onclick="playTopikTTS()" title="問題を聞く">🔊</button>
                                 <div class="tts-speed-control" style="display: flex; flex-direction: column; align-items: center;">
@@ -913,9 +916,8 @@
                     </div>
                 </div>
 
-                <!-- 결과 표시 영역 (초기에 완전히 숨겨둠) -->
+                <!-- 결과 표시 영역 -->
                 <div id="topik-result-section" style="display: none; text-align:center;">
-                    
                     <div id="topik-score-card" class="topik-result-card">
                         <span style="font-weight:bold; color:var(--text-muted); font-size:1.1rem;">📝 テスト結果</span>
                         <span id="topik-score-num" class="topik-score-num">0点</span>
@@ -948,6 +950,25 @@
         </div>
     </div>
 
+    <!-- Personal API Key Modal (新規追加) -->
+    <div class="modal-overlay" id="apiKeyModal" style="z-index: 3200;">
+        <div class="modal-card" style="max-width: 460px;">
+            <button class="modal-close" onclick="closeApiKeyModal()">✕</button>
+            <h2 style="color: var(--primary); margin-bottom: 12px; font-size: 1.4rem;">🔑 個人 Gemini APIキー設定</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">
+                AIチューター（チャット・会話練習）を利用するには、ご自身のGoogle Gemini APIキーを設定してください。入力されたキーはユーザー情報として安全にDBへ保存されます。
+            </p>
+            <div class="form-group">
+                <label for="userGeminiApiKeyInput">Gemini API Key</label>
+                <input type="password" id="userGeminiApiKeyInput" class="form-input" placeholder="AIzaSy...">
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn-start" style="flex: 2; padding: 12px;" onclick="saveUserApiKey()">DBに保存する 💾</button>
+                <button class="btn-logout" style="flex: 1; padding: 12px; font-size: 0.95rem;" onclick="clearUserApiKey()">削除</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Auth Modal -->
     <div class="modal-overlay" id="authModal">
         <div class="modal-card">
@@ -963,7 +984,7 @@
                     <input type="email" id="authEmail" class="form-input" placeholder="user@example.com" required>
                 </div>
                 <div class="form-group" id="nameGroup" style="display: none;">
-                    <label id="lbl-auth-name">名前 (닉네임)</label>
+                    <label id="lbl-auth-name">名前 (ニックネーム)</label>
                     <input type="text" id="authName" class="form-input" placeholder="edupeng">
                 </div>
                 <div class="form-group">
@@ -1067,7 +1088,7 @@
     <div class="modal-overlay" id="topikAbortModal" style="z-index: var(--z-modal);">
         <div class="modal-card" style="max-width: 400px; text-align: center;">
             <h3 style="color: var(--primary); margin-bottom: 16px;">試験終了の確認</h3>
-            <p id="topik-abort-msg" style="margin-bottom: 24px; color: var(--text-main); font-size: 1.05rem;">現在までに解答한 문제로 채점하시겠습니까?</p>
+            <p id="topik-abort-msg" style="margin-bottom: 24px; color: var(--text-main); font-size: 1.05rem;">現在までに解答した問題で採点しますか？</p>
             <div style="display: flex; gap: 12px;">
                 <button class="btn-control" style="flex: 1; padding: 12px; font-weight:bold;" onclick="closeTopikAbortModal()">続ける</button>
                 <button class="btn-start" style="flex: 1; padding: 12px; font-size:1.05rem;" onclick="confirmTopikAbort()">採点する</button>
@@ -1075,14 +1096,7 @@
         </div>
     </div>
 
-
-
-
 <script>
-
-        // 🔑 Gemini API Key 直接連携設定 (テスト時はご自身のAPIキーを入力)
-        window.GEMINI_API_KEY = ""; 
-
         window.escapeHTML = function(str) {
             if (typeof str !== 'string') return str;
             return str.replace(/[&<>'"]/g, function(match) {
@@ -1091,7 +1105,6 @@
             });
         };
 
-        // TOPIK Markdownテーブルパーサー
         window.parseMarkdownTable = function(text) {
             if (!text.includes('|')) return window.escapeHTML(text).replace(/\n/g, '<br>');
             const lines = text.split('\n');
@@ -1142,7 +1155,7 @@
         const massiveRawData = `
 C|B|1|인사와 안부|挨拶と近況|Hello, how are you today?|안녕하세요, 오늘 어때요?|こんにちは、今日の調子はどう？|I'm doing great. And you?|아주 좋아요. 당신은요?|絶好調です。あなたは？|I'm a bit tired, but good.|약간 피곤하지만 괜찮아요.|少し疲れていますが、元気です。|Make sure to rest later.|나중에 꼭 쉬세요.|後でしっかり休んでね。|how are you|어떻게 지내요|調子はどう|a bit tired|약간 피곤한|少し疲れた|make sure to|반드시 ~하다|必ず〜する
 C|B|2|자기소개|自己紹介|Nice to meet you. I'm Alex.|만나서 반가워요. 알렉스입니다.|はじめまして。アレックスです。|I'm Sarah. I'm from Canada.|저는 사라예요. 캐나다에서 왔어요.|私はサラです。カナダから来ました。|Oh, I visited Canada last year.|오, 작년에 캐나다 갔었어요.|あ、昨年カナダに行きました。|Really? I hope you liked it!|정말요? 맘에 들었길 바라요!|本当？気に入ってくれたといいな！|nice to meet you|만나서 반가워요|はじめまして|visited|방문했다|訪れた|last year|작년|昨年
-C|B|3|날씨 묻기|天気を尋ねる|Is it going to rain today?|오늘 비가 올까요?|今日雨が降るかな？|Yes, take an umbrella.|네, 우산 챙기세요.|はい、傘を持っていって。|Thanks, I almost forgot it.|고마워요, 하마터면 잊을 뻔했네요.|ありがとう、危うく忘れるところだった。|No problem. Stay dry!|천만에요. 비 맞지 마세요!|どういたしまして。濡れないようにね！|going to rain|비가 올 것이다|雨が降る|take an umbrella|우산을 챙기다|傘を持っていく|almost forgot|하마터면 잊을 뻔한|危うく忘れるところだった
+C|B|3|날씨 묻기|天気を尋ねる|Is it to rain today?|오늘 비가 올까요?|今日雨が降るかな？|Yes, take an umbrella.|네, 우산 챙기세요.|はい、傘を持っていって。|Thanks, I almost forgot it.|고마워요, 하마터면 잊을 뻔했네요.|ありがとう、危うく忘れるところだった。|No problem. Stay dry!|천만에요. 비 맞지 마세요!|どういたしまして。濡れないようにね！|going to rain|비가 올 것이다|雨が降る|take an umbrella|우산을 챙기다|傘を持っていく|almost forgot|하마터면 잊을 뻔한|危うく忘れるところだった
 B|B|1|회의 시작|会議の開始|Let's get down to business. Can you hear me?|본론으로 들어갑시다. 제 목소리 들리나요?|本題に入りましょう。聞こえますか？|Yes, we can hear you clearly.|네, 아주 명확하게 잘 들립니다.|はい、はっきりと聞こえます。|Great. Let me share my screen now.|좋습니다. 이제 제 화면을 공유해 드릴게요.|素晴らしい。今画面を共有します。|We can see your presentation slides.|발표 슬라이드가 잘 보입니다.|プレゼンスライドが見えます。|get down to business|본론으로 들어가다|本題に入る|clearly|명확하게|はっきりと|share my screen|화면을 공유하다|画面を共有する
 B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|私の名刺です。|Thank you. Let me give you mine.|감사합니다. 제 명함도 드릴게요.|ありがとうございます。私の名刺もどうぞ。|It is a pleasure to finally meet you.|마침내 뵙게 되어 기쁩니다.|やっとお会いできて嬉しいです。|Likewise. I look forward to working with you.|저도요. 함께 일하게 되길 고대합니다.|こちらこそ。一緒に働くのを楽しみにしています。|business card|명함|名刺|pleasure|기쁨|喜び|look forward to|~을 고대하다|〜を楽しみにする
 `;
@@ -1205,7 +1218,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             }
         });
 
-        // 지시사항 7 반영: TOPIK 선택지에 일본어 번역 제거 (학습 효율 상승)
         const listeningPool = [
             {
                 "id": "t_l_1",
@@ -1237,8 +1249,7 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 "explanation": "【解説】\n正解は「2.」です。\n案内文に「감기약 (風邪薬)」や「소화제 (消化剤)」とあるため、ここが薬局(약국)であることがわかります。"
             }
         ];
-
-        window.currentTopikType = 'listen';
+window.currentTopikType = 'listen';
         window.topikState = {
             listen: { mode: 'all', category: 'all', questions: [], currentIndex: 0, answers: [], isInstant: false, timer: null, remaining: 40 * 60, isTimeUp: false },
             read: { mode: 'all', category: 'all', questions: [], currentIndex: 0, answers: [], isInstant: false, timer: null, remaining: 60 * 60, isTimeUp: false }
@@ -1391,12 +1402,10 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             
             document.getElementById(`topik-progress`).textContent = `進行度: ${state.currentIndex + 1} / ${state.questions.length} 問`;
             document.getElementById(`topik-progress-bar`).style.width = `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
-            // 지시사항 3: 메타정보(카테고리) 표시 안함 (HTML에서 삭제)
             
             document.getElementById(`topik-question-text`).innerHTML = parseMarkdownTable(q.question);
             document.getElementById(`topik-feedback`).style.display = 'none';
 
-            // 지시사항 1: TTS 버튼 컨테이너를 리스닝일때만 표시
             const btnTtsContainer = document.getElementById(`topik-tts-container`);
             if(type === 'read') {
                 btnTtsContainer.style.display = 'none';
@@ -1404,7 +1413,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 btnTtsContainer.style.display = 'flex';
             }
 
-            // 북마크 아이콘 상태 업데이트 (지시사항 4)
             const btnBookmark = document.getElementById(`btn-topik-bookmark`);
             if(window.userDecks['default_kor'] && window.userDecks['default_kor'].words.some(w => w.id === q.id)) {
                 btnBookmark.style.background = 'var(--warning-bg)';
@@ -1438,20 +1446,17 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             const q = state.questions[state.currentIndex];
             if(!q) return;
             
-            // 1. "\n\n" を基準に分割し、問題指示文（最初の要素）を除外した本文のみを取得
             const parts = q.question.split('\n\n');
             const targetText = parts.length > 1 ? parts.slice(1).join(' ') : parts[0];
             
-            // 2. 特殊記号やHTMLタグ、解答欄のアンダーバー(____)などを削除してクリーンなテキストにする
             let rawText = targetText.replace(/\|/g, '')
                                     .replace(/<[^>]+>/g, '')
                                     .replace(/【[^】]+】/g, '')
-                                    .replace(/_+/g, ''); // アンダーバーが「밑줄(アンダースコア)」と読まれるのを防ぐ
+                                    .replace(/_+/g, '');
 
             window.speakTextByActor(rawText.trim(), 'A', true);
         };
 
-        // 지시사항 4: TOPIK 문제 북마크 기능
         window.toggleTopikBookmark = function() {
             if(!window.checkAuth()) return;
             window.ensureDefaultDeck();
@@ -1471,7 +1476,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 btn.style.borderColor = 'var(--border)';
                 window.customAlert("ブックマークから削除しました。");
             } else {
-                // 문제 본문을 간략히 단어로 저장하고, 의미 칸에 해설 저장
                 defaultDeck.words.push({ 
                     id: q.id, 
                     word: "[TOPIK] " + q.question.replace(/\n/g, ' ').substring(0, 30) + "...", 
@@ -1576,7 +1580,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             showTopikResult(window.currentTopikType);
         };
 
-        // type, questions, answers 파라미터를 추가하여 수동으로 데이터를 넘길 수 있게 처리
         window.showTopikResult = function(type, isSilent = false) {
             stopTopikTimer(type);
             const state = window.topikState[type];
@@ -1706,6 +1709,83 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
         window.isDataLoaded = false;
         window.saveUserData = async function() {};
 
+        // ============================================================
+        // 個人APIキー管理 ＆ 管理者権限UI同期ロジック
+        // ============================================================
+        window.updateApiKeyButtonUI = function() {
+            const btn = document.getElementById('btnOpenApiModal');
+            if (!btn) return;
+            if (window.currentUser && window.currentUser.geminiApiKey && window.currentUser.geminiApiKey.trim() !== '') {
+                btn.classList.add('configured');
+                btn.innerText = '✅ API済';
+                btn.title = 'Gemini APIキー設定済み（クリックして変更）';
+            } else {
+                btn.classList.remove('configured');
+                btn.innerText = '🔑 API設定';
+                btn.title = '個人Gemini APIキーを設定してください';
+            }
+        };
+
+        window.syncUserAuthState = function() {
+            window.updateApiKeyButtonUI();
+            const isAdmin = window.currentUser && (
+                window.currentUser.role === 'admin' || 
+                (window.currentUser.email && window.currentUser.email.toLowerCase().includes('admin'))
+            );
+            document.querySelectorAll('.admin-only').forEach(el => {
+                el.style.display = isAdmin ? (el.classList.contains('nav-item') ? 'flex' : 'block') : 'none';
+            });
+        };
+
+        // firebase-DB.js によるログイン状態変化を自動検知してUIへ反映
+        let _lastSyncedUid = null;
+        let _lastSyncedKey = null;
+        setInterval(() => {
+            const curUid = window.currentUser ? window.currentUser.uid : null;
+            const curKey = window.currentUser ? (window.currentUser.geminiApiKey || '') : '';
+            if (curUid !== _lastSyncedUid || curKey !== _lastSyncedKey) {
+                _lastSyncedUid = curUid;
+                _lastSyncedKey = curKey;
+                window.syncUserAuthState();
+            }
+        }, 400);
+
+        window.openApiKeyModal = function() {
+            if (!window.checkAuth()) return;
+            const input = document.getElementById('userGeminiApiKeyInput');
+            input.value = (window.currentUser && window.currentUser.geminiApiKey) ? window.currentUser.geminiApiKey : '';
+            document.getElementById('apiKeyModal').classList.add('active');
+            setTimeout(() => input.focus(), 100);
+        };
+
+        window.closeApiKeyModal = function() {
+            document.getElementById('apiKeyModal').classList.remove('active');
+        };
+
+        window.saveUserApiKey = async function() {
+            if (!window.checkAuth()) return;
+            const keyVal = document.getElementById('userGeminiApiKeyInput').value.trim();
+            if (!keyVal) {
+                return window.customAlert("APIキーを入力してください。");
+            }
+            window.currentUser.geminiApiKey = keyVal;
+            await window.saveUserData();
+            window.updateApiKeyButtonUI();
+            window.closeApiKeyModal();
+            window.customAlert("✅ 個人のGemini APIキーをDBに保存しました！");
+        };
+
+        window.clearUserApiKey = async function() {
+            if (!window.checkAuth()) return;
+            if (!confirm("登録されているGemini APIキーを削除しますか？")) return;
+            window.currentUser.geminiApiKey = "";
+            document.getElementById('userGeminiApiKeyInput').value = "";
+            await window.saveUserData();
+            window.updateApiKeyButtonUI();
+            window.closeApiKeyModal();
+            window.customAlert("APIキーを削除しました。");
+        };
+
         window.initApp = function() {
             if(window.isDarkMode) { document.body.classList.add('dark-mode'); document.getElementById('btnDarkMode').innerText = '☀️'; }
             
@@ -1713,6 +1793,7 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             updateOverallProgress(); 
             renderHomeStats();
             renderTopikCategories();
+            window.syncUserAuthState();
         };
 
         window.ensureDefaultDeck = function() {
@@ -2129,7 +2210,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 if(!window.checkAuth()) return;
             }
             
-            // 지시사항 5: 유닛(TOPIK, 타이핑 테스트 등)을 벗어날 때 상태 리셋 및 진행도 자동 저장
             if (window.activeTab === 'topik_integrated' && sectionId !== 'topik_integrated') {
                 const quizSection = document.getElementById('topik-quiz-section');
                 if (quizSection.style.display === 'block') {
@@ -2137,15 +2217,13 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                     const state = window.topikState[type];
                     const answeredCount = state.answers.filter(a => a !== null).length;
                     if(answeredCount > 0) {
-                        // 조용히 채점하고 저장
                         window.renderTopikResult(type, state.questions, state.answers, true);
                     }
-                    restartTopikExam(); // UI를 시작 화면으로 복구
+                    restartTopikExam();
                 }
             }
             
             if (window.activeTab === 'typingTest' && sectionId !== 'typingTest') {
-                // 타이핑 테스트 초기화
                 document.getElementById('typing-test-content').style.display = 'block';
                 document.getElementById('typing-result-screen').style.display = 'none';
             }
@@ -2636,7 +2714,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             window.speechSynthesis.cancel();
             const msg = new SpeechSynthesisUtterance(text);
             
-            // TTS 속도 설정 적용 (리스닝 문제용)
             const speedInput = document.getElementById('ttsSpeed');
             msg.rate = speedInput ? parseFloat(speedInput.value) : 0.85;
 
@@ -2824,6 +2901,13 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
         };
 
         window.sendAIChat = function() {
+            if(!window.checkAuth()) return;
+            if(!window.currentUser.geminiApiKey || window.currentUser.geminiApiKey.trim() === '') {
+                window.customAlert("🔑 AI機能を利用するには、上部の「🔑 API設定」から個人のGemini APIキーを登録してください。");
+                window.openApiKeyModal();
+                return;
+            }
+
             const input = document.getElementById('ai-chat-input');
             const text = input.value.trim();
             if(!text) return;
@@ -2880,6 +2964,12 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
 
         window.startAIConv = function() {
             if(!window.checkAuth()) return;
+            if(!window.currentUser.geminiApiKey || window.currentUser.geminiApiKey.trim() === '') {
+                window.customAlert("🔑 AI会話を利用するには、上部の「🔑 API設定」から個人のGemini APIキーを登録してください。");
+                window.openApiKeyModal();
+                return;
+            }
+
             aiConvTargetLang = document.getElementById('ai-target-lang').value;
             
             let sitVal = document.getElementById('ai-situation').value;
@@ -3040,12 +3130,15 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             document.getElementById('ai-conv-chat-input').value = '';
         };
 
+        // ユーザーのDB保存済み個人APIキーを使用してGemini APIを呼び出す
         async function callGeminiAPI(history, callback) {
-            let apiUrl = '/api/chat';
-            if (window.GEMINI_API_KEY && window.GEMINI_API_KEY.trim() !== '') {
-                apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${window.GEMINI_API_KEY}`;
+            const userApiKey = (window.currentUser && window.currentUser.geminiApiKey) ? window.currentUser.geminiApiKey.trim() : '';
+            if (!userApiKey) {
+                callback("🔑 個人のGemini APIキーが設定されていません。画面上部の「🔑 API設定」からキーを登録してください。");
+                return;
             }
 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(userApiKey)}`;
             const payload = { contents: history };
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 15000); 
@@ -3058,10 +3151,10 @@ Provide the response EXACTLY in the following JSON format without any markdown w
                     signal: controller.signal
                 });
                 clearTimeout(timeoutId);
-                ㅏ
+                
                 if (!response.ok) {
                     const errorData = await response.text();
-                    alert(`❌ サーバー通信エラー！\nステータスコード: ${response.status}\n\n詳細理由:\n${errorData}`);
+                    window.customAlert(`❌ API通信エラー (${response.status})\n個人APIキーが正しいか確認してください。\n\n詳細:\n${errorData}`);
                     throw new Error("API Response Error");
                 }
                 
@@ -3074,16 +3167,18 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             } catch (e) {
                 console.error("通信エラー:", e);
                 clearTimeout(timeoutId);
-                callback("エラーが発生しました。しばらくしてからもう一度お試しください。");
+                callback("エラーが発生しました。APIキーの設定やネットワーク状態を確認してもう一度お試しください。");
             }
         }
         
         async function callGeminiJSON(history, callback) {
-            let apiUrl = '/api/chat';
-            if (window.GEMINI_API_KEY && window.GEMINI_API_KEY.trim() !== '') {
-                apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${window.GEMINI_API_KEY}`;
+            const userApiKey = (window.currentUser && window.currentUser.geminiApiKey) ? window.currentUser.geminiApiKey.trim() : '';
+            if (!userApiKey) {
+                callback(null);
+                return;
             }
 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${encodeURIComponent(userApiKey)}`;
             const payload = { 
                 contents: history,
                 generationConfig: {
@@ -3146,24 +3241,58 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             }, stepTime);
         }
 
+        // Firestoreヘルパー（firebase-DB.jsがwindowに公開していない場合のフォールバック対応）
+        async function getFirestoreUtils() {
+            if (window.db && window.collection && window.getDocs && window.query && window.limit && window.doc && window.deleteDoc) {
+                return {
+                    db: window.db, collection: window.collection, getDocs: window.getDocs,
+                    query: window.query, limit: window.limit, doc: window.doc, deleteDoc: window.deleteDoc
+                };
+            }
+            const fs = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+            const appMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+            const activeDb = window.db || fs.getFirestore(appMod.getApp());
+            return {
+                db: activeDb, collection: fs.collection, getDocs: fs.getDocs,
+                query: fs.query, limit: fs.limit, doc: fs.doc, deleteDoc: fs.deleteDoc
+            };
+        }
+
         window.renderAdminPanel = async function() {
             const tbody = document.getElementById('adminUsersTable');
             if(!tbody) return;
             
-            let html = `<tr><th>ID</th><th>名前</th><th>学習ユニット</th><th>テスト(数字/日付/時間)</th><th style="width: 160px;">管理</th></tr>`;
-            tbody.innerHTML = html + `<tr><td colspan="5" style="text-align:center; padding: 20px;">データを読み込み中...</td></tr>`;
+            const isAdmin = window.currentUser && (
+                window.currentUser.role === 'admin' || 
+                (window.currentUser.email && window.currentUser.email.toLowerCase().includes('admin'))
+            );
+            if (!isAdmin) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red; padding: 20px;">管理者権限がありません。</td></tr>`;
+                return;
+            }
+
+            let html = `<tr><th>ID</th><th>名前</th><th>API状態</th><th>学習ユニット</th><th>テスト(数字/日付/時間)</th><th style="width: 160px;">管理</th></tr>`;
+            tbody.innerHTML = html + `<tr><td colspan="6" style="text-align:center; padding: 20px;">データを読み込み中...</td></tr>`;
 
             try {
-                const q = query(collection(db, "users"), limit(50));
+                const { db, collection, query, limit, getDocs } = await getFirestoreUtils();
+                const q = query(collection(db, "users"), limit(100));
                 const querySnapshot = await getDocs(q);
-                html = `<tr><th>ID</th><th>名前</th><th>学習ユニット</th><th>テスト(数字/日付/時間)</th><th style="width: 160px;">管理</th></tr>`;
+                html = `<tr><th>ID</th><th>名前</th><th>API状態</th><th>学習ユニット</th><th>テスト(数字/日付/時間)</th><th style="width: 160px;">管理</th></tr>`;
                 
                 window.usersDbCache = {}; 
                 querySnapshot.forEach((docSnap) => {
                     const u = docSnap.data();
-                    window.usersDbCache[u.uid] = u;
+                    const uid = u.uid || docSnap.id;
+                    u.uid = uid;
+                    window.usersDbCache[uid] = u;
+
                     const unitsCount = (u.completedUnits || []).length;
                     const tc = u.testCounts || {numbers:0, dates:0, times:0};
+                    const hasApiKey = u.geminiApiKey && u.geminiApiKey.trim() !== '';
+                    const apiBadge = hasApiKey 
+                        ? `<span class="tag level-beginner" style="margin:0;">登録済</span>` 
+                        : `<span class="tag" style="margin:0; background:var(--bg-color); color:var(--text-muted); border:1px solid var(--border);">未登録</span>`;
                     
                     let topikSummary = '<span style="color:var(--text-muted)">なし</span>';
                     if (u.history) {
@@ -3183,22 +3312,23 @@ Provide the response EXACTLY in the following JSON format without any markdown w
 
                     html += `<tr>
                         <td>${window.escapeHTML(u.email ? u.email.split('@')[0] : 'Unknown')}</td>
-                        <td>${window.escapeHTML(u.name || '-')}</td>
+                        <td>${window.escapeHTML(u.name || '-')} ${u.role === 'admin' ? '👑' : ''}</td>
+                        <td>${apiBadge}</td>
                         <td>${unitsCount}個 完了</td>
                         <td style="font-size: 0.95rem;">
                             ${tc.numbers} / ${tc.dates} / ${tc.times} <br>
                             <small style="color:var(--primary); font-weight:bold;">TOPIK: ${topikSummary}</small>
                         </td>
                         <td style="white-space: nowrap;">
-                            <button class="btn-control" style="padding:4px 8px; font-size:0.8rem;" onclick="openAdminUserModal('${u.uid}')">詳細</button>
-                            ${u.role !== 'admin' ? `<button class="btn-logout" style="padding:4px 8px; font-size:0.8rem; margin-left:4px;" onclick="deleteUser('${u.uid}')">削除</button>` : ''}
+                            <button class="btn-control" style="padding:4px 8px; font-size:0.8rem;" onclick="openAdminUserModal('${uid}')">詳細</button>
+                            ${u.role !== 'admin' ? `<button class="btn-logout" style="padding:4px 8px; font-size:0.8rem; margin-left:4px;" onclick="deleteUser('${uid}')">削除</button>` : ''}
                         </td>
                     </tr>`;
                 });
                 tbody.innerHTML = html;
             } catch(e) {
                 console.error(e);
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:red; padding: 20px;">権限がないか、データを読み込めませんでした。</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red; padding: 20px;">権限がないか、データを読み込めませんでした。(${window.escapeHTML(e.message || '')})</td></tr>`;
             }
         };
 
@@ -3206,10 +3336,16 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             const u = window.usersDbCache[uid];
             if(!u) return;
             
+            const hasApiKey = u.geminiApiKey && u.geminiApiKey.trim() !== '';
+            const maskedKey = hasApiKey 
+                ? `${u.geminiApiKey.substring(0, 6)}••••••••${u.geminiApiKey.slice(-4)}` 
+                : '未登録';
+
             let detailsHtml = `
                 <div style="background: var(--bg-color); padding: 16px; border-radius: 8px; margin-bottom: 16px;">
-                    <strong>👤 メールアドレス:</strong> ${window.escapeHTML(u.email)} <br>
+                    <strong>👤 メールアドレス:</strong> ${window.escapeHTML(u.email || '-')} <br>
                     <strong>👤 名前(ニックネーム):</strong> ${window.escapeHTML(u.name || '-')} <br>
+                    <strong>🔑 個人APIキー:</strong> <code>${window.escapeHTML(maskedKey)}</code> <br>
                     <strong>🕒 最終ログイン:</strong> ${u.lastLogin ? new Date(u.lastLogin).toLocaleString() : '記録なし'} <br>
                 </div>
                 
@@ -3248,6 +3384,7 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             
             if(confirm(`[${u.email}] ユーザーの全学習データを削除(初期化)しますか？`)) {
                 try {
+                    const { db, doc, deleteDoc } = await getFirestoreUtils();
                     await deleteDoc(doc(db, "users", uid));
                     window.customAlert("✅ ユーザーの学習データが初期化されました。");
                     window.renderAdminPanel();
@@ -3259,3 +3396,5 @@ Provide the response EXACTLY in the following JSON format without any markdown w
 
         window.initApp();
     </script>
+</body>
+</html>
