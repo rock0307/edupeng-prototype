@@ -68,7 +68,6 @@
             --danger-border: #991b1b;
         }
 
-        /* 修正: ハイフン(-)をアスタリスク(*)に修正 */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Pretendard', -apple-system, sans-serif; }
         
         body, .sidebar, .top-bar, .card, .progress-card, .lesson-container, .lesson-subbox, .dialogue-row, .modal-card, .stat-card, .goal-container, .history-row, .ai-conv-container, .vocab-table, .deck-card, input, select, textarea, button,
@@ -487,7 +486,6 @@
             </div>
             
             <div style="display: flex; align-items: center; gap: 8px;">
-                <!-- ユーザーごとのAPIキー設定ボタン -->
                 <button class="btn-control" onclick="openApiKeyModal()" style="padding: 8px 10px; font-size: 0.9rem; font-weight: bold;" title="Gemini APIキー設定">🔑 API設定</button>
 
                 <button class="btn-control" onclick="toggleAIChat()" style="padding: 8px; font-size: 1.1rem; border-color: var(--primary); background: rgba(5,150,105,0.05);" title="AI チューターと会話する">🐧</button>
@@ -744,7 +742,6 @@
                                 <input type="checkbox" id="toggleBlurMyDecks" onchange="toggleBlurMyDecksMode(this.checked)" style="width: 18px; height: 18px;">
                                 <span id="lbl-blur-toggle-my">🫣 右側を隠す</span>
                             </label>
-                            <!-- 単語と意味の位置入れ替えボタン -->
                             <button class="btn-control" onclick="toggleSwapDeckColumns()" id="btn-swap-deck" style="font-weight:bold;">⇄ 単語・意味を入替</button>
                             <button class="btn-control" onclick="toggleDeckSort()" id="btn-sort-deck" style="font-weight:bold;">⬇️ 新着順</button>
                             <button class="btn-start" style="width: auto; background: var(--primary);" onclick="openFlashcardModal('deck')" id="btn-fc-deck">🗒 フラッシュカード</button>
@@ -948,7 +945,7 @@
             </p>
             <div class="form-group">
                 <label>Gemini API Key</label>
-                <input type="password" id="geminiApiKeyInput" class="form-input" placeholder="AIzaSy...">
+                <input type="password" id="geminiApiKeyInput" class="form-input" placeholder="AIzaSy... または AQ....">
             </div>
             <div style="display: flex; gap: 10px; margin-top: 16px;">
                 <button class="btn-start" style="flex: 1; padding: 12px;" onclick="handleSaveApiKey()">保存する 💾</button>
@@ -1640,7 +1637,7 @@
         let isBlurMyDecksMode = false;
         let currentVocabLang = 'en'; 
         window.deckSortOrder = 'desc';
-        window.isDeckColumnsSwapped = false; // 単語と意味の位置入れ替えフラグ
+        window.isDeckColumnsSwapped = false;
 
         window.userDecks = {}; 
         window.completedUnits = new Set();
@@ -1990,7 +1987,6 @@
             document.getElementById('currentDeckTitle').innerText = deck.name; 
             document.getElementById('addWordFormArea').style.display = deck.isDefault ? 'none' : 'flex'; 
             
-            // 詳細画面の削除ボタン表示制御
             const delBtn = document.getElementById('btn-delete-current-deck');
             if (delBtn) delBtn.style.display = deck.isDefault ? 'none' : 'inline-block';
 
@@ -2970,14 +2966,23 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             document.getElementById('ai-conv-chat-input').value = '';
         };
 
-        // 修正: 不要な文字 'ㅏ' を削除し、ユーザー保存APIキーを使用
         async function callGeminiAPI(history, callback) {
-            if (!window.GEMINI_API_KEY || window.GEMINI_API_KEY.trim() === '') {
+            const rawKey = (window.GEMINI_API_KEY || '').trim();
+            if (!rawKey) {
                 callback("エラー: Gemini APIキーが設定されていません。上部の「API設定」から登録してください。");
                 return;
             }
 
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(window.GEMINI_API_KEY.trim())}`;
+            const isBearerKey = rawKey.startsWith('AQ.');
+            const apiUrl = isBearerKey
+                ? `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent`
+                : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(rawKey)}`;
+
+            const headers = { 'Content-Type': 'application/json' };
+            if (isBearerKey) {
+                headers['Authorization'] = `Bearer ${rawKey}`;
+            }
+
             const payload = { contents: history };
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 15000); 
@@ -2985,7 +2990,7 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             try {
                 const response = await fetch(apiUrl, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: headers,
                     body: JSON.stringify(payload),
                     signal: controller.signal
                 });
@@ -3006,17 +3011,27 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             } catch (e) {
                 console.error("通信エラー:", e);
                 clearTimeout(timeoutId);
-                callback("エラーが発生しました。APIキーが正しいか確認し、しばらくしてからもう一度お試しください。");
+                callback(`エラーが発生しました (${e.message})。APIキーが正しいか確認し、しばらくしてからもう一度お試しください。`);
             }
         }
         
         async function callGeminiJSON(history, callback) {
-            if (!window.GEMINI_API_KEY || window.GEMINI_API_KEY.trim() === '') {
+            const rawKey = (window.GEMINI_API_KEY || '').trim();
+            if (!rawKey) {
                 callback(null);
                 return;
             }
 
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(window.GEMINI_API_KEY.trim())}`;
+            const isBearerKey = rawKey.startsWith('AQ.');
+            const apiUrl = isBearerKey
+                ? `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent`
+                : `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(rawKey)}`;
+
+            const headers = { 'Content-Type': 'application/json' };
+            if (isBearerKey) {
+                headers['Authorization'] = `Bearer ${rawKey}`;
+            }
+
             const payload = { 
                 contents: history,
                 generationConfig: {
@@ -3038,13 +3053,13 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             try {
                 const response = await fetch(apiUrl, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: headers,
                     body: JSON.stringify(payload),
                     signal: controller.signal
                 });
                 clearTimeout(timeoutId);
                 
-                if (!response.ok) throw new Error("API Response Error");
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 const result = await response.json();
                 if(result.candidates && result.candidates[0].content) {
                     const jsonStr = result.candidates[0].content.parts[0].text;
