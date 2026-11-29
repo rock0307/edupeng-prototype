@@ -68,7 +68,8 @@
             --danger-border: #991b1b;
         }
 
-- { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Pretendard', -apple-system, sans-serif; }
+        /* 修正: ハイフン(-)をアスタリスク(*)に修正 */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Pretendard', -apple-system, sans-serif; }
         
         body, .sidebar, .top-bar, .card, .progress-card, .lesson-container, .lesson-subbox, .dialogue-row, .modal-card, .stat-card, .goal-container, .history-row, .ai-conv-container, .vocab-table, .deck-card, input, select, textarea, button,
         .topik-select-box, .topik-question-text, .topik-choice-btn, .topik-review-item, .guide-card, .topik-result-card {
@@ -230,7 +231,9 @@
         .dark-mode .blur-meaning { background: #475569; }
 
         .deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-bottom: 24px; }
-        .deck-card { background: var(--card-bg); border: 2px solid var(--border); border-radius: 12px; padding: 24px; cursor: pointer; text-align: center; }
+        .deck-card { background: var(--card-bg); border: 2px solid var(--border); border-radius: 12px; padding: 24px; cursor: pointer; text-align: center; position: relative; }
+        .deck-delete-btn { position: absolute; top: 10px; right: 10px; background: var(--danger-bg); color: var(--danger-text); border: 1px solid var(--danger-border); border-radius: 6px; padding: 4px 8px; font-size: 0.8rem; cursor: pointer; font-weight: bold; }
+        .deck-delete-btn:hover { opacity: 0.85; }
         .deck-icon { font-size: 2.5rem; margin-bottom: 8px; }
         .deck-title { font-weight: bold; font-size: 1.1rem; color: var(--text-main); margin-bottom: 4px; }
         
@@ -270,9 +273,6 @@
         .ai-conv-header-ui.chat-active .ai-glass-avatar { width: 44px; height: 44px; font-size: 22px; margin: 0; box-shadow: 0 2px 10px rgba(5, 150, 105, 0.15); border-width: 2px; }
         .ai-conv-header-ui h3 { transition: all 0.5s ease; color: var(--text-main); font-size: 1.2rem; margin-top: 8px; }
         .ai-conv-header-ui.chat-active h3 { margin-top: 0; font-size: 1.1rem; }
-        
-        @keyframes rockingWobble { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
-        .ai-glass-avatar.wobbling { animation: rockingWobble 0.5s infinite ease-in-out; }
         
         .ai-conv-body { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
         .ai-conv-setup { padding: 20px; overflow-y: auto; flex: 1; }
@@ -359,8 +359,6 @@
         .topik-badge.incorrect { background-color: var(--danger-text); }
         .topik-review-explanation { background-color: var(--bg-color); padding: 16px; border-radius: 8px; margin-top: 16px; font-size: 0.95rem; border: 1px solid var(--border); }
 
-        #btn-topik-tts:active, #btn-topik-bookmark:active { transform: scale(0.9); }
-
         #ai-chat-window { position: fixed; top: 70px; right: 20px; width: 360px; height: 500px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: none; flex-direction: column; z-index: var(--z-fab); overflow: hidden; }
         #ai-chat-window.active { display: flex; }
         .chat-header { background: var(--primary); color: white; padding: 16px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; }
@@ -408,7 +406,6 @@
             .tag { font-size: 0.65rem; padding: 2px 4px; margin-bottom: 4px; }
             .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
             .stat-card { padding: 12px 6px; }
-            .stat-card > div[style*="color: var(--text-muted)"] { font-size: 0.65rem !important; letter-spacing: -0.5px; word-break: keep-all; line-height: 1.2; }
             .stat-num { font-size: 1.4rem; margin-top: 6px; }
             .deck-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .lesson-container { padding: 16px; }
@@ -416,7 +413,6 @@
             .dialogue-row .btn-icon { align-self: flex-end; margin-top: -30px; }
             .typing-test-container { padding: 16px; }
             .typing-question { font-size: 1.6rem; }
-            #typing-answer-input { font-size: 16px; }
             .add-deck-form, .add-word-form { flex-direction: column; }
             .add-deck-form button, .add-word-form button { width: 100%; }
             .ai-conv-input-area { flex-wrap: wrap; justify-content: center; }
@@ -426,11 +422,6 @@
             #ai-chat-window { width: 92%; right: 4%; top: 60px; bottom: auto; height: 70vh; max-height: 500px; z-index: var(--z-modal); }
             .modal-card { width: 95%; padding: 20px; }
             .flashcard-wrapper { height: 220px; }
-            .vocab-detail-card { padding: 12px; align-items: flex-start; }
-            .vocab-detail-card button { padding: 8px; font-size: 0.8rem; margin-top: 8px; width: 100%; }
-            .vocab-detail-card > div:first-child { flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; }
-            .lesson-subbox { padding: 16px 12px; }
-            .lesson-subbox h3 { font-size: 1rem; word-break: keep-all; }
             .table-responsive { overflow-x: visible; }
             .vocab-table { display: block; min-width: 100%; border: none; background: transparent; box-shadow: none; margin-bottom: 32px; }
             .vocab-table thead, .vocab-table th { display: none; }
@@ -440,7 +431,7 @@
                 background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; 
                 box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
             }
-            .vocab-table td { border: none !important; padding: 0 !important; width: auto !important; margin: 0 !important; order: unset !important; }
+            .vocab-table td { border: none !important; padding: 0 !important; width: auto !important; margin: 0 !important; }
             #vocabContainer .vocab-table td:nth-child(1) { flex-shrink: 0; }
             #vocabContainer .vocab-table td:nth-child(2) { flex: 1; word-break: break-word; font-size: 1.05rem; font-weight: 600; }
             #vocabContainer .vocab-table td:nth-child(3) { flex: 1; word-break: break-word; color: var(--text-muted); }
@@ -451,7 +442,6 @@
         }
     </style>
 </head>
-    <script type="module" src="./firebase-DB.js"></script>
 <body>
 
     <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleSidebar()"></div>
@@ -465,7 +455,6 @@
             <div class="nav-item" onclick="nav('casual')" id="nav-casual">☕ 日常会話</div>
             <div class="nav-item" onclick="nav('business')" id="nav-business">💼 ビジネス会話</div>
             
-            <!-- TOPIK이 한국어 테스트 위로 이동됨 (지시사항 6) -->
             <div class="nav-category" id="cat-topik">📝 TOPIK</div>
             <div class="nav-item" onclick="nav('topik_integrated')" id="nav-topik-integrated">📖 TOPIK Ⅰ</div>
 
@@ -495,15 +484,17 @@
             <div class="top-controls" style="gap: 12px;">
                 <button class="btn-menu" onclick="toggleSidebar()">☰</button>
                 <span class="mobile-logo" onclick="nav('dashboard')">edupeng🐧</span>
-                <!-- 지시사항 1: 상단 TTS 속도조절 제거됨 -->
             </div>
             
             <div style="display: flex; align-items: center; gap: 8px;">
+                <!-- ユーザーごとのAPIキー設定ボタン -->
+                <button class="btn-control" onclick="openApiKeyModal()" style="padding: 8px 10px; font-size: 0.9rem; font-weight: bold;" title="Gemini APIキー設定">🔑 API設定</button>
+
                 <button class="btn-control" onclick="toggleAIChat()" style="padding: 8px; font-size: 1.1rem; border-color: var(--primary); background: rgba(5,150,105,0.05);" title="AI チューターと会話する">🐧</button>
                 
                 <div id="authContainer">
                     <div class="auth-buttons" id="loggedOutUI">
-                        <button class="btn-control" onclick="openAuthModal('login')" title="ログイン / 会員登録" style="padding: 8px;">🔑</button>
+                        <button class="btn-control" onclick="openAuthModal('login')" title="ログイン / 会員登録" style="padding: 8px 12px; font-weight: bold;">ログイン</button>
                     </div>
                     <div class="user-profile" id="loggedInUI" style="display: none;">
                         <div class="user-badge" id="userBadge">U</div>
@@ -638,15 +629,20 @@
                     <div class="progress-card">
                         <div class="progress-header">
                             <span id="prog-label">📊 全コース進行率</span>
-                            <span id="overallProgressText">0% (0/100)</span>
+                            <span id="overallProgressText">0% (0/0)</span>
                         </div>
                         <div class="progress-bar-bg"><div class="progress-bar-fill" id="overallProgressBar"></div></div>
                     </div>
                     
-                    <div style="margin-bottom: 24px; display: flex; gap: 12px;" id="filterContainer">
-                        <select id="levelFilter" class="filter-select" onchange="renderCourses()" style="min-width: 140px; padding:8px; border-radius:6px; border:1px solid var(--border);"></select>
+                    <div style="margin-bottom: 24px; display: none; gap: 12px;" id="filterContainer">
+                        <select id="levelFilter" class="filter-select" onchange="renderCourses(window.activeTab)" style="min-width: 140px; padding:8px; border-radius:6px; border:1px solid var(--border); background:var(--card-bg); color:var(--text-main);">
+                            <option value="all">すべての難易度</option>
+                            <option value="beginner">初級 (Beginner)</option>
+                            <option value="intermediate">中級 (Intermediate)</option>
+                            <option value="advanced">上級 (Advanced)</option>
+                        </select>
                     </div>
-                    <div class="grid" id="courseGrid"></div>
+                    <div class="grid" id="courseGrid" style="display: none;"></div>
                 </div>
             </div>
 
@@ -722,7 +718,7 @@
                 </div>
             </div>
 
-            <!-- Bookmarks Section -->
+            <!-- Bookmarks Section (MY単語帳) -->
             <div id="bookmarks" class="section">
                 <div class="header">
                     <h1 id="bm-title">📁 MY単語帳</h1>
@@ -738,13 +734,18 @@
                 
                 <div id="deckDetailView" style="display: none;">
                     <div class="deck-detail-header">
-                        <button class="btn-control" onclick="showDeckList()" id="btn-back-decks" style="font-weight:bold;">← リストに戻る</button>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <button class="btn-control" onclick="showDeckList()" id="btn-back-decks" style="font-weight:bold;">← リストに戻る</button>
+                            <button class="btn-logout" id="btn-delete-current-deck" onclick="openDeleteDeckModal(window.currentDeckId)" style="padding: 8px 12px; font-size: 0.9rem; font-weight: bold; display: none;">🗑️ 単語帳を削除</button>
+                        </div>
                         <h2 id="currentDeckTitle" style="color: var(--primary); font-size: 1.4rem;">単語帳の名前</h2>
-                        <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-                            <label style="font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 1.05rem;">
-                                <input type="checkbox" id="toggleBlurMyDecks" onchange="toggleBlurMyDecksMode(this.checked)" style="width: 20px; height: 20px;">
-                                <span id="lbl-blur-toggle-my">🫣 意味を隠す</span>
+                        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                            <label style="font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px; font-size: 1rem;">
+                                <input type="checkbox" id="toggleBlurMyDecks" onchange="toggleBlurMyDecksMode(this.checked)" style="width: 18px; height: 18px;">
+                                <span id="lbl-blur-toggle-my">🫣 右側を隠す</span>
                             </label>
+                            <!-- 単語と意味の位置入れ替えボタン -->
+                            <button class="btn-control" onclick="toggleSwapDeckColumns()" id="btn-swap-deck" style="font-weight:bold;">⇄ 単語・意味を入替</button>
                             <button class="btn-control" onclick="toggleDeckSort()" id="btn-sort-deck" style="font-weight:bold;">⬇️ 新着順</button>
                             <button class="btn-start" style="width: auto; background: var(--primary);" onclick="openFlashcardModal('deck')" id="btn-fc-deck">🗒 フラッシュカード</button>
                         </div>
@@ -799,7 +800,7 @@
                         </div>
 
                         <div class="ai-conv-chat-area" id="ai-conv-chat-area" style="display: none;">
-                            <div id="ai-conv-msg-list" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; margin-bottom: 15px; padding-right: 5px;"></div>
+                            <div id="ai-conv-msg-list" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; margin-bottom: 15px; padding: 12px;"></div>
                             <div class="ai-conv-input-area">
                                 <button class="chat-mic-btn" id="btn-ai-conv-mic" onclick="toggleAIConvVoice()">🎙️</button>
                                 <input type="text" id="ai-conv-chat-input" placeholder="メッセージを入力..." onkeypress="if(event.key==='Enter') sendAIConvMessage()">
@@ -819,7 +820,7 @@
                                     <div class="score-number" id="ai-score-vocab">0</div>
                                 </div>
                                 <div class="score-card-box exp-score">
-                                    <div class="score-label" id="ai-score-lbl-exp">表現스코어</div>
+                                    <div class="score-label" id="ai-score-lbl-exp">表現スコア</div>
                                     <div class="score-number" id="ai-score-exp">0</div>
                                 </div>
                             </div>
@@ -835,22 +836,18 @@
                 </div>
             </div>
 
-            <!-- ============================================== -->
-            <!-- TOPIK I 모의고사 섹션 (듣기/읽기) -->
-            <!-- ============================================== -->
+            <!-- TOPIK I 模擬試験セクション -->
             <div id="topik_integrated" class="section">
                 <div class="header">
                     <h1 id="topik-integrated-title">📖 TOPIK Ⅰ 模擬試験</h1>
                     <p id="topik-integrated-sub">リスニングとリーディング領域を選択して模擬試験を進めてください。</p>
                 </div>
 
-                <!-- 지시사항 8: 일본어 기반으로 언어 통일 (괄호 내 한국어 표기 제거) -->
                 <div class="topik-tabs">
                     <div class="topik-tab-btn active" id="tab-btn-listen" onclick="switchTopikTab('listen')">🎧 リスニング</div>
                     <div class="topik-tab-btn" id="tab-btn-read" onclick="switchTopikTab('read')">📖 リーディング</div>
                 </div>
                 
-                <!-- 시작 설정 영역 -->
                 <div id="topik-start-section" class="active" style="display: block;">
                     <h3 style="margin-bottom:12px; font-size:1.1rem; color:var(--text-main);">学習モード選択</h3>
                     <div class="topik-mode-grid">
@@ -874,7 +871,6 @@
                     <button class="btn-start" onclick="startTopikExam()" style="padding:14px; font-size:1.1rem;" id="btn-start-topik">試験スタート 🚀</button>
                 </div>
 
-                <!-- 퀴즈 풀이 영역 (초기에 완전히 숨겨둠) -->
                 <div id="topik-quiz-section" style="display: none;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
                         <span id="topik-progress" style="font-weight:bold; color:var(--text-muted);">進行度: 1 / -- 問</span>
@@ -882,17 +878,12 @@
                     </div>
                     <div class="topik-progress-bar-container"><div id="topik-progress-bar" class="topik-progress-bar"></div></div>
                     
-                    <!-- 지시사항 3: 문제 진행도 아래 문제 표시 제거됨 -->
-                    <!-- <div id="topik-question-meta" style="font-weight:bold; color:var(--primary); margin-bottom: 12px;"></div> (삭제됨) -->
-                    
                     <div style="display:flex; gap:12px; align-items:flex-start; margin-bottom: 24px;">
                         <div id="topik-question-text" class="topik-question-text" style="flex:1; margin-bottom: 0;">問題本文</div>
                         
                         <div style="display:flex; flex-direction:column; gap:8px; align-items:center;">
-                            <!-- 지시사항 4: 문제 북마크 기능 버튼 -->
                             <button id="btn-topik-bookmark" class="btn-icon" style="flex-shrink:0; background:var(--bg-color); color:var(--text-muted); border:1px solid var(--border); width:48px; height:48px; font-size:1.4rem;" onclick="toggleTopikBookmark()" title="問題を保存する">🔖</button>
                             
-                            <!-- 지시사항 1: 상단에 있던 TTS 스피드 조절을 문제 내부(듣기 전용)로 이동 -->
                             <div id="topik-tts-container" style="display:none; flex-direction:column; align-items:center; gap:4px;">
                                 <button id="btn-topik-tts" class="btn-icon" style="flex-shrink:0; background:var(--primary); color:white; border:none; width:48px; height:48px; font-size:1.4rem;" onclick="playTopikTTS()" title="問題を聞く">🔊</button>
                                 <div class="tts-speed-control" style="display: flex; flex-direction: column; align-items: center;">
@@ -913,9 +904,7 @@
                     </div>
                 </div>
 
-                <!-- 결과 표시 영역 (초기에 완전히 숨겨둠) -->
                 <div id="topik-result-section" style="display: none; text-align:center;">
-                    
                     <div id="topik-score-card" class="topik-result-card">
                         <span style="font-weight:bold; color:var(--text-muted); font-size:1.1rem;">📝 テスト結果</span>
                         <span id="topik-score-num" class="topik-score-num">0点</span>
@@ -948,6 +937,41 @@
         </div>
     </div>
 
+    <!-- Gemini APIキー設定モーダル -->
+    <div class="modal-overlay" id="apiKeyModal">
+        <div class="modal-card" style="max-width: 440px;">
+            <button class="modal-close" onclick="closeApiKeyModal()">✕</button>
+            <h3 style="color: var(--primary); margin-bottom: 12px; font-size: 1.3rem;">🔑 Gemini APIキー設定</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5;">
+                AIチューターや会話機能を使用するには、ご自身のGoogle Gemini APIキーを入力してください。<br>
+                ログイン中はアカウント（DB）に安全に保存されます。
+            </p>
+            <div class="form-group">
+                <label>Gemini API Key</label>
+                <input type="password" id="geminiApiKeyInput" class="form-input" placeholder="AIzaSy...">
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 16px;">
+                <button class="btn-start" style="flex: 1; padding: 12px;" onclick="handleSaveApiKey()">保存する 💾</button>
+                <button class="btn-control" style="padding: 12px;" onclick="toggleApiKeyVisibility()">👁️ 表示</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 単語帳 削除確認ポップアップモーダル -->
+    <div class="modal-overlay" id="deleteDeckModal" style="z-index: 3600;">
+        <div class="modal-card" style="max-width: 380px; text-align: center;">
+            <div style="font-size: 2.5rem; margin-bottom: 12px;">⚠️</div>
+            <h3 style="color: var(--danger-text); margin-bottom: 12px; font-size: 1.3rem;">単語帳の削除確認</h3>
+            <p id="deleteDeckConfirmText" style="margin-bottom: 24px; color: var(--text-main); font-size: 1rem; line-height: 1.5;">
+                この単語帳を本当に削除しますか？<br><small style="color: var(--text-muted);">中の単語データもすべて削除されます。</small>
+            </p>
+            <div style="display: flex; gap: 12px;">
+                <button class="btn-control" style="flex: 1; padding: 12px; font-weight: bold;" onclick="closeDeleteDeckModal()">キャンセル</button>
+                <button class="btn-logout" style="flex: 1; padding: 12px; font-size: 1rem; font-weight: bold;" onclick="confirmDeleteDeck()">削除する</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Auth Modal -->
     <div class="modal-overlay" id="authModal">
         <div class="modal-card">
@@ -963,7 +987,7 @@
                     <input type="email" id="authEmail" class="form-input" placeholder="user@example.com" required>
                 </div>
                 <div class="form-group" id="nameGroup" style="display: none;">
-                    <label id="lbl-auth-name">名前 (닉네임)</label>
+                    <label id="lbl-auth-name">名前 (ニックネーム)</label>
                     <input type="text" id="authName" class="form-input" placeholder="edupeng">
                 </div>
                 <div class="form-group">
@@ -1040,8 +1064,8 @@
 
     <!-- Custom Alert Overlay -->
     <div class="modal-overlay" id="customAlertModal" style="z-index: var(--z-alert);">
-        <div class="modal-card" style="max-width: 320px; text-align: center;">
-            <p id="customAlertMessage" style="margin-bottom: 24px; font-size: 1.1rem; line-height: 1.5;"></p>
+        <div class="modal-card" style="max-width: 340px; text-align: center;">
+            <p id="customAlertMessage" style="margin-bottom: 24px; font-size: 1.05rem; line-height: 1.5;"></p>
             <button class="btn-start" style="width: auto; margin: 0 auto; padding: 10px 24px; font-size: 1.05rem;" onclick="document.getElementById('customAlertModal').classList.remove('active')">確認</button>
         </div>
     </div>
@@ -1063,11 +1087,11 @@
         </div>
     </div>
 
-    <!-- TOPIK 시험 중단(Abort) 모달 -->
+    <!-- TOPIK 試験終了確認モーダル -->
     <div class="modal-overlay" id="topikAbortModal" style="z-index: var(--z-modal);">
         <div class="modal-card" style="max-width: 400px; text-align: center;">
             <h3 style="color: var(--primary); margin-bottom: 16px;">試験終了の確認</h3>
-            <p id="topik-abort-msg" style="margin-bottom: 24px; color: var(--text-main); font-size: 1.05rem;">現在までに解答한 문제로 채점하시겠습니까?</p>
+            <p id="topik-abort-msg" style="margin-bottom: 24px; color: var(--text-main); font-size: 1.05rem;">現在までに解答した問題で採点しますか？</p>
             <div style="display: flex; gap: 12px;">
                 <button class="btn-control" style="flex: 1; padding: 12px; font-weight:bold;" onclick="closeTopikAbortModal()">続ける</button>
                 <button class="btn-start" style="flex: 1; padding: 12px; font-size:1.05rem;" onclick="confirmTopikAbort()">採点する</button>
@@ -1075,12 +1099,11 @@
         </div>
     </div>
 
+    <!-- 1. 問題・コースマスターデータを読み込み -->
+    <script src="./data.js"></script>
 
-
-
-<script>
-
-        // 🔑 Gemini API Key 直接連携設定 (テスト時はご自身のAPIキーを入力)
+    <!-- 2. アプリメインロジック -->
+    <script>
         window.GEMINI_API_KEY = ""; 
 
         window.escapeHTML = function(str) {
@@ -1091,7 +1114,6 @@
             });
         };
 
-        // TOPIK Markdownテーブルパーサー
         window.parseMarkdownTable = function(text) {
             if (!text.includes('|')) return window.escapeHTML(text).replace(/\n/g, '<br>');
             const lines = text.split('\n');
@@ -1131,113 +1153,51 @@
             }
         };
 
-        document.querySelectorAll('input, textarea, select').forEach(el => {
-            el.addEventListener('focus', () => {
-                setTimeout(() => {
-                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }, 300);
-            });
-        });
+        // ==========================================
+        // Gemini APIキー設定モーダル処理
+        // ==========================================
+        window.openApiKeyModal = function() {
+            if (!window.checkAuth()) return;
+            const input = document.getElementById('geminiApiKeyInput');
+            input.type = 'password';
+            input.value = window.GEMINI_API_KEY || "";
+            document.getElementById('apiKeyModal').classList.add('active');
+        };
 
-        const massiveRawData = `
-C|B|1|인사와 안부|挨拶と近況|Hello, how are you today?|안녕하세요, 오늘 어때요?|こんにちは、今日の調子はどう？|I'm doing great. And you?|아주 좋아요. 당신은요?|絶好調です。あなたは？|I'm a bit tired, but good.|약간 피곤하지만 괜찮아요.|少し疲れていますが、元気です。|Make sure to rest later.|나중에 꼭 쉬세요.|後でしっかり休んでね。|how are you|어떻게 지내요|調子はどう|a bit tired|약간 피곤한|少し疲れた|make sure to|반드시 ~하다|必ず〜する
-C|B|2|자기소개|自己紹介|Nice to meet you. I'm Alex.|만나서 반가워요. 알렉스입니다.|はじめまして。アレックスです。|I'm Sarah. I'm from Canada.|저는 사라예요. 캐나다에서 왔어요.|私はサラです。カナダから来ました。|Oh, I visited Canada last year.|오, 작년에 캐나다 갔었어요.|あ、昨年カナダに行きました。|Really? I hope you liked it!|정말요? 맘에 들었길 바라요!|本当？気に入ってくれたといいな！|nice to meet you|만나서 반가워요|はじめまして|visited|방문했다|訪れた|last year|작년|昨年
-C|B|3|날씨 묻기|天気を尋ねる|Is it going to rain today?|오늘 비가 올까요?|今日雨が降るかな？|Yes, take an umbrella.|네, 우산 챙기세요.|はい、傘を持っていって。|Thanks, I almost forgot it.|고마워요, 하마터면 잊을 뻔했네요.|ありがとう、危うく忘れるところだった。|No problem. Stay dry!|천만에요. 비 맞지 마세요!|どういたしまして。濡れないようにね！|going to rain|비가 올 것이다|雨が降る|take an umbrella|우산을 챙기다|傘を持っていく|almost forgot|하마터면 잊을 뻔한|危うく忘れるところだった
-B|B|1|회의 시작|会議の開始|Let's get down to business. Can you hear me?|본론으로 들어갑시다. 제 목소리 들리나요?|本題に入りましょう。聞こえますか？|Yes, we can hear you clearly.|네, 아주 명확하게 잘 들립니다.|はい、はっきりと聞こえます。|Great. Let me share my screen now.|좋습니다. 이제 제 화면을 공유해 드릴게요.|素晴らしい。今画面を共有します。|We can see your presentation slides.|발표 슬라이드가 잘 보입니다.|プレゼンスライドが見えます。|get down to business|본론으로 들어가다|本題に入る|clearly|명확하게|はっきりと|share my screen|화면을 공유하다|画面を共有する
-B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|私の名刺です。|Thank you. Let me give you mine.|감사합니다. 제 명함도 드릴게요.|ありがとうございます。私の名刺もどうぞ。|It is a pleasure to finally meet you.|마침내 뵙게 되어 기쁩니다.|やっとお会いできて嬉しいです。|Likewise. I look forward to working with you.|저도요. 함께 일하게 되길 고대합니다.|こちらこそ。一緒に働くのを楽しみにしています。|business card|명함|名刺|pleasure|기쁨|喜び|look forward to|~을 고대하다|〜を楽しみにする
-`;
+        window.closeApiKeyModal = function() {
+            document.getElementById('apiKeyModal').classList.remove('active');
+        };
 
-        const topikVocabRaw = [
-            { word: "처음 뵙겠습니다", ko: "처음 뵙겠습니다", ja: "はじめまして" },
-            { word: "우체국", ko: "우체국", ja: "郵便局" },
-            { word: "약국", ko: "약국", ja: "薬局" },
-            { word: "은행", ko: "은행", ja: "銀行" },
-            { word: "식당", ko: "식당", ja: "食堂" },
-            { word: "감기약", ko: "감기약", ja: "風邪薬" },
-            { word: "소화제", ko: "소화제", ja: "消化剤" }
-        ];
+        window.toggleApiKeyVisibility = function() {
+            const input = document.getElementById('geminiApiKeyInput');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        };
 
-        window.coursesData = [];
-        window.vocabDb = [];
-        let vocabAutoId = 1;
-        
-        massiveRawData.trim().split('\n').forEach(line => {
-            if(!line) return;
-            const parts = line.split('|');
-            if(parts.length !== 26) return;
-            
-            const cat = parts[0] === 'C' ? 'casual' : (parts[0] === 'K' ? 'korean' : 'business');
-            const lvl = parts[1] === 'B' ? 'beginner' : (parts[1] === 'I' ? 'intermediate' : 'advanced');
-            const unit = parseInt(parts[2]);
-            const id = `${cat}_${lvl}_u${unit}`;
-            
-            const dialogue = [
-                { actor: 'A', en: parts[5], ko: parts[6], ja: parts[7] },
-                { actor: 'B', en: parts[8], ko: parts[9], ja: parts[10] },
-                { actor: 'A', en: parts[11], ko: parts[12], ja: parts[13] },
-                { actor: 'B', en: parts[14], ko: parts[15], ja: parts[16] }
-            ];
-
-            const unitVocab = [];
-            for(let i = 0; i < 3; i++) {
-                const baseIdx = 17 + (i * 3);
-                const vItem = {
-                    id: `v_${vocabAutoId++}`, cat, level: lvl, unit,
-                    word: parts[baseIdx], ko: parts[baseIdx+1], ja: parts[baseIdx+2]
-                };
-                unitVocab.push(vItem);
-                window.vocabDb.push(vItem);
+        window.handleSaveApiKey = async function() {
+            const keyVal = document.getElementById('geminiApiKeyInput').value.trim();
+            if (window.saveUserApiKey) {
+                const success = await window.saveUserApiKey(keyVal);
+                if (success) {
+                    window.closeApiKeyModal();
+                    window.customAlert(keyVal ? "✅ Gemini APIキーを保存しました！" : "APIキーをクリアしました。");
+                } else {
+                    window.customAlert("❌ APIキーの保存に失敗しました。");
+                }
             }
+        };
 
-            window.coursesData.push({
-                id, cat, level: lvl, unit,
-                topicKo: parts[3], topicJa: parts[4],
-                dialogue, vocab: unitVocab
-            });
-        });
-
-        topikVocabRaw.forEach((v, idx) => {
-            if (!window.vocabDb.some(existing => existing.word === v.word)) {
-                window.vocabDb.push({
-                    id: `v_topik_${idx}`, cat: 'korean', level: 'beginner', unit: 'TOPIK',
-                    word: v.word, ko: v.ko, ja: v.ja, isTopik: true
-                });
+        function ensureApiKeySet() {
+            if (!window.GEMINI_API_KEY || window.GEMINI_API_KEY.trim() === "") {
+                window.customAlert("🔑 AI機能を使うには、先に「API設定」からご自身のGemini APIキーを登録してください。");
+                window.openApiKeyModal();
+                return false;
             }
-        });
+            return true;
+        }
 
-        // 지시사항 7 반영: TOPIK 선택지에 일본어 번역 제거 (학습 효율 상승)
-        const listeningPool = [
-            {
-                "id": "t_l_1",
-                "domain": "1. 続く言葉を選ぶ",
-                "question": "【듣기1번】다음을 듣고 다음에 나올 말을 고르세요.\n\n안녕하세요. 처음 뵙겠습니다 ___________________________",
-                "choices": [
-                    "네, 안녕히 가세요.",
-                    "네, 처음 뵙겠습니다.",
-                    "아니요, 괜찮습니다.",
-                    "아니요, 처음이 아닙니다."
-                ],
-                "answer": 2,
-                "explanation": "【解説】\n正解は「2.」です。\n男性が「처음 뵙겠습니다 (はじめまして)」と挨拶したので、女性も「네, 처음 뵙겠습니다 (はい、はじめまして)」と答えるのが自然な会話の流れです。"
-            }
-        ];
-
-        const readingPool = [
-            {
-                "id": "t_r_1",
-                "domain": "3. 実用文の理解",
-                "question": "【読解 1番】 次の案内文を見て、ここはどこか選んでください。\n\n| 🏥 스마일 건강 |\n| :---: |\n| 평일: 09:00 ~ 18:00<br>주말: 쉽니다<br><br>※ 감기약, 소화제 있습니다. |",
-                "choices": [
-                    "우체국",
-                    "약국",
-                    "은행",
-                    "식당"
-                ],
-                "answer": 2,
-                "explanation": "【解説】\n正解は「2.」です。\n案内文に「감기약 (風邪薬)」や「소화제 (消化剤)」とあるため、ここが薬局(약국)であることがわかります。"
-            }
-        ];
-
+        // ==========================================
+        // TOPIK I 模擬試験ロジック
+        // ==========================================
         window.currentTopikType = 'listen';
         window.topikState = {
             listen: { mode: 'all', category: 'all', questions: [], currentIndex: 0, answers: [], isInstant: false, timer: null, remaining: 40 * 60, isTimeUp: false },
@@ -1270,7 +1230,7 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
 
         window.renderTopikCategories = function() {
             const type = window.currentTopikType;
-            const pool = type === 'listen' ? listeningPool : readingPool;
+            const pool = type === 'listen' ? (window.listeningPool || []) : (window.readingPool || []);
             const domains = [...new Set(pool.map(q => q.domain))].sort();
             const container = document.getElementById(`topik-category-group`);
             if(!container) return;
@@ -1346,14 +1306,14 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             nextBtn.disabled = true; 
             nextBtn.textContent = '⏱️ 時間切れ (解答不可)';
             
-            alert('試験時間が終了しました。採点画面に移動します。');
+            window.customAlert('試験時間が終了しました。採点画面に移動します。');
             showTopikResult(type);
         };
 
         window.startTopikExam = function() {
             const type = window.currentTopikType;
-            const poolMaster = type === 'listen' ? listeningPool : readingPool;
-            if (poolMaster.length === 0) return alert('登録された問題がありません。');
+            const poolMaster = type === 'listen' ? (window.listeningPool || []) : (window.readingPool || []);
+            if (poolMaster.length === 0) return window.customAlert('登録された問題がありません。');
             
             const state = window.topikState[type];
             let pool = [...poolMaster];
@@ -1391,20 +1351,13 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             
             document.getElementById(`topik-progress`).textContent = `進行度: ${state.currentIndex + 1} / ${state.questions.length} 問`;
             document.getElementById(`topik-progress-bar`).style.width = `${((state.currentIndex + 1) / state.questions.length) * 100}%`;
-            // 지시사항 3: 메타정보(카테고리) 표시 안함 (HTML에서 삭제)
             
             document.getElementById(`topik-question-text`).innerHTML = parseMarkdownTable(q.question);
             document.getElementById(`topik-feedback`).style.display = 'none';
 
-            // 지시사항 1: TTS 버튼 컨테이너를 리스닝일때만 표시
             const btnTtsContainer = document.getElementById(`topik-tts-container`);
-            if(type === 'read') {
-                btnTtsContainer.style.display = 'none';
-            } else {
-                btnTtsContainer.style.display = 'flex';
-            }
+            btnTtsContainer.style.display = type === 'read' ? 'none' : 'flex';
 
-            // 북마크 아이콘 상태 업데이트 (지시사항 4)
             const btnBookmark = document.getElementById(`btn-topik-bookmark`);
             if(window.userDecks['default_kor'] && window.userDecks['default_kor'].words.some(w => w.id === q.id)) {
                 btnBookmark.style.background = 'var(--warning-bg)';
@@ -1429,7 +1382,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             });
 
             updateTopikNextBtn(type);
-            
             if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         };
 
@@ -1438,20 +1390,16 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             const q = state.questions[state.currentIndex];
             if(!q) return;
             
-            // 1. "\n\n" を基準に分割し、問題指示文（最初の要素）を除外した本文のみを取得
             const parts = q.question.split('\n\n');
             const targetText = parts.length > 1 ? parts.slice(1).join(' ') : parts[0];
-            
-            // 2. 特殊記号やHTMLタグ、解答欄のアンダーバー(____)などを削除してクリーンなテキストにする
             let rawText = targetText.replace(/\|/g, '')
                                     .replace(/<[^>]+>/g, '')
                                     .replace(/【[^】]+】/g, '')
-                                    .replace(/_+/g, ''); // アンダーバーが「밑줄(アンダースコア)」と読まれるのを防ぐ
+                                    .replace(/_+/g, '');
 
             window.speakTextByActor(rawText.trim(), 'A', true);
         };
 
-        // 지시사항 4: TOPIK 문제 북마크 기능
         window.toggleTopikBookmark = function() {
             if(!window.checkAuth()) return;
             window.ensureDefaultDeck();
@@ -1471,7 +1419,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 btn.style.borderColor = 'var(--border)';
                 window.customAlert("ブックマークから削除しました。");
             } else {
-                // 문제 본문을 간략히 단어로 저장하고, 의미 칸에 해설 저장
                 defaultDeck.words.push({ 
                     id: q.id, 
                     word: "[TOPIK] " + q.question.replace(/\n/g, ' ').substring(0, 30) + "...", 
@@ -1558,9 +1505,7 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             const answeredCount = state.answers.filter(a => a !== null).length;
             
             if (answeredCount === 0) {
-                if(confirm('まだ解いた問題がありません。初期画面に戻りますか？')) {
-                    restartTopikExam();
-                }
+                restartTopikExam();
                 return;
             }
             document.getElementById('topik-abort-msg').innerHTML = `現在までに <strong>${answeredCount}問</strong>解答しました。<br>このまま試験を終了して採点しますか？`;
@@ -1576,7 +1521,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             showTopikResult(window.currentTopikType);
         };
 
-        // type, questions, answers 파라미터를 추가하여 수동으로 데이터를 넘길 수 있게 처리
         window.showTopikResult = function(type, isSilent = false) {
             stopTopikTimer(type);
             const state = window.topikState[type];
@@ -1605,7 +1549,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 
                 if (state.mode === 'mock') {
                     let calculatedScore = Math.round((correctCount / questions.length) * 100);
-                    
                     scoreNum.textContent = `${calculatedScore}点`;
                     scoreLabel.textContent = '予想スコア (100点満点)';
                     
@@ -1622,7 +1565,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 } else {
                     scoreNum.textContent = `${correctCount} / ${questions.length}`;
                     scoreLabel.textContent = '正解数 / 全問題数';
-                    
                     card.className = 'topik-result-card';
                     judge.style.display = 'none';
                 }
@@ -1679,18 +1621,18 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             stopTopikTimer(type);
             document.getElementById(`topik-result-section`).style.display = 'none';
             document.getElementById(`topik-result-section`).classList.remove('active');
-            
             document.getElementById(`topik-quiz-section`).style.display = 'none';
             document.getElementById(`topik-quiz-section`).classList.remove('active');
-
             document.getElementById(`topik-start-section`).style.display = 'block';
             document.getElementById(`topik-start-section`).classList.add('active');
-            
             document.querySelector('.topik-tabs').style.display = 'flex';
             document.getElementById('mainContentScroll').scrollTop = 0;
             renderTopikCategories();
         };
 
+        // ==========================================
+        // アプリ状態・ホーム統計・認証モーダル
+        // ==========================================
         window.currentLang = 'ja'; 
         window.isDarkMode = localStorage.getItem('edupeng_theme_dark') === 'true';
         window.activeTab = 'dashboard';
@@ -1698,18 +1640,20 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
         let isBlurMyDecksMode = false;
         let currentVocabLang = 'en'; 
         window.deckSortOrder = 'desc';
+        window.isDeckColumnsSwapped = false; // 単語と意味の位置入れ替えフラグ
 
         window.userDecks = {}; 
         window.completedUnits = new Set();
         window.currentUser = null;
         window.usersDbCache = {}; 
-        window.isDataLoaded = false;
         window.saveUserData = async function() {};
 
         window.initApp = function() {
-            if(window.isDarkMode) { document.body.classList.add('dark-mode'); document.getElementById('btnDarkMode').innerText = '☀️'; }
-            
-            renderCourses(); 
+            if(window.isDarkMode) { 
+                document.body.classList.add('dark-mode'); 
+                document.getElementById('btnDarkMode').innerText = '☀️'; 
+            }
+            renderCourses(window.activeTab); 
             updateOverallProgress(); 
             renderHomeStats();
             renderTopikCategories();
@@ -1863,21 +1807,20 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
 
         window.openAuthModal = function(mode) {
             window.authMode = mode || 'login';
-            var modal = document.getElementById('authModal');
+            const modal = document.getElementById('authModal');
             if (!modal) return;
             modal.style.display = 'flex';
             modal.classList.add('active');
-            
             window.switchAuthTab(window.authMode);
         };
         
         window.switchAuthTab = function(mode) {
             window.authMode = mode;
-            var tabLogin = document.getElementById('tabLogin');
-            var tabSignup = document.getElementById('tabSignup');
-            var btnEl = document.getElementById('btnAuthSubmit');
-            var nameGroup = document.getElementById('nameGroup');
-            var nameInput = document.getElementById('authName');
+            const tabLogin = document.getElementById('tabLogin');
+            const tabSignup = document.getElementById('tabSignup');
+            const btnEl = document.getElementById('btnAuthSubmit');
+            const nameGroup = document.getElementById('nameGroup');
+            const nameInput = document.getElementById('authName');
             
             if (mode === 'login') {
                 tabLogin.style.background = 'var(--primary)';
@@ -1886,7 +1829,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 tabSignup.style.background = 'var(--bg-color)';
                 tabSignup.style.color = 'var(--text-main)';
                 tabSignup.style.borderColor = 'var(--border)';
-                
                 btnEl.innerText = "ログイン";
                 nameGroup.style.display = 'none';
                 nameInput.required = false;
@@ -1897,7 +1839,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 tabLogin.style.background = 'var(--bg-color)';
                 tabLogin.style.color = 'var(--text-main)';
                 tabLogin.style.borderColor = 'var(--border)';
-                
                 btnEl.innerText = "会員登録";
                 nameGroup.style.display = 'block';
                 nameInput.required = true;
@@ -1905,12 +1846,12 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
         };
 
         window.closeAuthModal = function() {
-            var modal = document.getElementById('authModal');
+            const modal = document.getElementById('authModal');
             if (modal) {
                 modal.style.display = 'none';
                 modal.classList.remove('active');
             }
-            var form = document.getElementById('authForm');
+            const form = document.getElementById('authForm');
             if (form) form.reset();
         };
 
@@ -1923,6 +1864,9 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             return true;
         };
 
+        // ==========================================
+        // MY単語帳（作成・削除確認・単語意味入れ替え）ロジック
+        // ==========================================
         window.createNewDeck = function() {
             if(!window.checkAuth()) return;
             const input = document.getElementById('newDeckName'); 
@@ -1933,10 +1877,51 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             window.saveUserData(); input.value = ''; window.renderDecks();
         };
 
+        let pendingDeleteDeckId = null;
+
+        window.openDeleteDeckModal = function(deckId, event) {
+            if (event) event.stopPropagation();
+            const deck = window.userDecks[deckId];
+            if (!deck || deck.isDefault) return;
+            pendingDeleteDeckId = deckId;
+            document.getElementById('deleteDeckConfirmText').innerHTML = `単語帳「<strong>${window.escapeHTML(deck.name)}</strong>」を本当に削除しますか？<br><small style="color: var(--text-muted);">中の単語データ（${deck.words.length}語）もすべて削除されます。</small>`;
+            document.getElementById('deleteDeckModal').classList.add('active');
+        };
+
+        window.closeDeleteDeckModal = function() {
+            pendingDeleteDeckId = null;
+            document.getElementById('deleteDeckModal').classList.remove('active');
+        };
+
+        window.confirmDeleteDeck = function() {
+            if (!pendingDeleteDeckId || !window.userDecks[pendingDeleteDeckId]) return;
+            const targetId = pendingDeleteDeckId;
+            delete window.userDecks[targetId];
+            window.saveUserData();
+            window.closeDeleteDeckModal();
+
+            if (window.currentDeckId === targetId) {
+                window.showDeckList();
+            } else {
+                window.renderDecks();
+            }
+            window.customAlert("🗑️ 単語帳を削除しました。");
+        };
+
+        window.toggleSwapDeckColumns = function() {
+            window.isDeckColumnsSwapped = !window.isDeckColumnsSwapped;
+            const btn = document.getElementById('btn-swap-deck');
+            if (btn) {
+                btn.classList.toggle('active', window.isDeckColumnsSwapped);
+                btn.innerText = window.isDeckColumnsSwapped ? '⇄ 意味 ⇔ 単語 (入替中)' : '⇄ 単語・意味を入替';
+            }
+            window.renderDeckWords();
+        };
+
         window.toggleCourseBookmark = function(vocabId, btnElement) {
             if(!window.checkAuth()) return; 
             window.ensureDefaultDeck();
-            const v = window.vocabDb.find(x => x.id === vocabId);
+            const v = (window.vocabDb || []).find(x => x.id === vocabId);
             if(!v) return;
             const isKor = v.cat === 'korean';
             const defaultDeckName = isKor ? 'default_kor' : 'default_eng';
@@ -1969,7 +1954,7 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
         };
 
         function isBookmarked(vocabId) { 
-            const v = window.vocabDb.find(x => x.id === vocabId);
+            const v = (window.vocabDb || []).find(x => x.id === vocabId);
             if(!v) return false;
             const defaultDeckName = v.cat === 'korean' ? 'default_kor' : 'default_eng';
             return window.userDecks[defaultDeckName] ? window.userDecks[defaultDeckName].words.some(w => w.id === vocabId) : false; 
@@ -1987,7 +1972,12 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 const card = document.createElement('div'); 
                 card.className = 'deck-card'; 
                 card.onclick = () => window.openDeckDetail(deckId);
-                card.innerHTML = `<div class="deck-icon">${deck.isDefault ? '⭐' : '📁'}</div><div class="deck-title">${window.escapeHTML(deck.name)}</div><div class="deck-count" style="color:var(--text-muted); font-size:0.9rem;">${deck.words.length} words</div>`;
+                
+                const deleteBtnHtml = !deck.isDefault 
+                    ? `<button class="deck-delete-btn" onclick="openDeleteDeckModal('${deckId}', event)" title="単語帳を削除">🗑️</button>` 
+                    : '';
+
+                card.innerHTML = `${deleteBtnHtml}<div class="deck-icon">${deck.isDefault ? '⭐' : '📁'}</div><div class="deck-title">${window.escapeHTML(deck.name)}</div><div class="deck-count" style="color:var(--text-muted); font-size:0.9rem;">${deck.words.length} words</div>`;
                 container.appendChild(card);
             });
         };
@@ -1999,6 +1989,11 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             document.getElementById('deckDetailView').style.display = 'block'; 
             document.getElementById('currentDeckTitle').innerText = deck.name; 
             document.getElementById('addWordFormArea').style.display = deck.isDefault ? 'none' : 'flex'; 
+            
+            // 詳細画面の削除ボタン表示制御
+            const delBtn = document.getElementById('btn-delete-current-deck');
+            if (delBtn) delBtn.style.display = deck.isDefault ? 'none' : 'inline-block';
+
             document.getElementById('btn-add-word').innerText = "保存 💾";
             document.getElementById('btn-add-word').style.background = "var(--primary)";
             window.renderDeckWords();
@@ -2065,15 +2060,19 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             let wordsArr = [...deck.words];
             if(window.deckSortOrder === 'desc') wordsArr.reverse();
 
-            let html = `<table class="vocab-table"><tr><th>単語/表現</th><th>意味 / 解説</th><th style="width: 80px; text-align: right;">🔍</th></tr>`;
+            const leftHeader = window.isDeckColumnsSwapped ? '意味 / 解説' : '単語/表現';
+            const rightHeader = window.isDeckColumnsSwapped ? '単語/表現' : '意味 / 解説';
+
+            let html = `<table class="vocab-table"><tr><th>${leftHeader}</th><th>${rightHeader}</th><th style="width: 80px; text-align: right;">操作</th></tr>`;
             
             wordsArr.forEach(w => {
-                const meaning = w.ja;
                 const blurClass = isBlurMyDecksMode ? 'blur-meaning' : '';
+                const leftText = window.isDeckColumnsSwapped ? w.ja : w.word;
+                const rightText = window.isDeckColumnsSwapped ? w.word : w.ja;
 
                 html += `<tr>
-                    <td style="font-weight: 600; color: var(--primary);">${window.escapeHTML(w.word)}</td>
-                    <td><span class="${blurClass}">${window.escapeHTML(meaning)}</span></td>
+                    <td style="font-weight: 600; color: var(--primary);">${window.escapeHTML(leftText)}</td>
+                    <td><span class="${blurClass}">${window.escapeHTML(rightText)}</span></td>
                     <td style="text-align: right; white-space: nowrap;">
                         ${!deck.isDefault ? `<button class="btn-options" onclick="editWordInDeck('${window.currentDeckId}', '${w.id}')">✏️</button>` : ''}
                         <button class="btn-options" onclick="removeWordFromDeck('${window.currentDeckId}', '${w.id}')">❌</button>
@@ -2116,20 +2115,22 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             if(wordObj) {
                 wordObj.word = newWord;
                 wordObj.ja = newMean;
-                
+                wordObj.ko = newMean;
                 window.saveUserData();
                 window.renderDeckWords();
                 window.closeEditWordModal();
             }
         };
 
+        // ==========================================
+        // ナビゲーション・レッスン・テスト・フラッシュカード
+        // ==========================================
         window.currentLesson = null;
         window.nav = function(sectionId) {
             if (sectionId === 'ai_conv' || sectionId === 'bookmarks_eng' || sectionId === 'bookmarks_kor') {
                 if(!window.checkAuth()) return;
             }
             
-            // 지시사항 5: 유닛(TOPIK, 타이핑 테스트 등)을 벗어날 때 상태 리셋 및 진행도 자동 저장
             if (window.activeTab === 'topik_integrated' && sectionId !== 'topik_integrated') {
                 const quizSection = document.getElementById('topik-quiz-section');
                 if (quizSection.style.display === 'block') {
@@ -2137,22 +2138,22 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                     const state = window.topikState[type];
                     const answeredCount = state.answers.filter(a => a !== null).length;
                     if(answeredCount > 0) {
-                        // 조용히 채점하고 저장
                         window.renderTopikResult(type, state.questions, state.answers, true);
                     }
-                    restartTopikExam(); // UI를 시작 화면으로 복구
+                    restartTopikExam();
                 }
             }
             
             if (window.activeTab === 'typingTest' && sectionId !== 'typingTest') {
-                // 타이핑 테스트 초기화
                 document.getElementById('typing-test-content').style.display = 'block';
                 document.getElementById('typing-result-screen').style.display = 'none';
             }
 
             window.activeTab = sectionId; 
             document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-            if(window.event && window.event.currentTarget) window.event.currentTarget.classList.add('active');
+            if(window.event && window.event.currentTarget && window.event.currentTarget.classList) {
+                window.event.currentTarget.classList.add('active');
+            }
             document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
             
             if(window.innerWidth <= 768) {
@@ -2214,9 +2215,9 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             if(!container) return; 
             container.innerHTML = '';
             const levelVal = document.getElementById('levelFilter').value || 'all'; 
-            let list = window.coursesData;
+            let list = window.coursesData || [];
             
-            if (catFilter !== 'all') list = list.filter(c => c.cat === catFilter); 
+            if (catFilter !== 'all' && catFilter !== 'dashboard') list = list.filter(c => c.cat === catFilter); 
             else list = list.filter(c => c.cat !== 'korean'); 
 
             if (levelVal !== 'all' && catFilter !== 'korean') list = list.filter(c => c.level === levelVal);
@@ -2241,7 +2242,7 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
         };
 
         window.openLesson = function(unitId) {
-            window.currentLesson = window.coursesData.find(c => c.id === unitId); 
+            window.currentLesson = (window.coursesData || []).find(c => c.id === unitId); 
             if(!window.currentLesson) return;
             document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active')); 
             document.getElementById('lesson').classList.add('active');
@@ -2263,7 +2264,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             window.setRoleplay('all'); 
             renderDialogue(); 
             renderLessonVocab();
-            
             document.getElementById('mainContentScroll').scrollTop = 0;
         };
 
@@ -2343,14 +2343,13 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             
             vList.forEach((targetV, i) => {
                 const qText = `Q${i+1}. '${targetV.word}' の正しい意味は？`;
-                let pool = window.vocabDb.filter(v => v.id !== targetV.id && v.cat === window.currentLesson.cat).sort(()=>0.5-Math.random()).slice(0, 3);
+                let pool = (window.vocabDb || []).filter(v => v.id !== targetV.id && v.cat === window.currentLesson.cat).sort(()=>0.5-Math.random()).slice(0, 3);
                 let options = [targetV, ...pool].sort(()=>0.5-Math.random());
                 testAnswers.push(options.findIndex(o => o.id === targetV.id));
                 
                 html += `<div style="margin-bottom: 20px;"><p style="font-weight: bold; margin-bottom: 12px; font-size: 1.05rem;">${window.escapeHTML(qText)}</p><div style="display: flex; flex-direction: column; gap: 8px;">`;
                 options.forEach((opt, idx) => {
-                    const mean = opt.ja;
-                    html += `<label class="test-option-label"><input type="radio" name="testQ${i}" value="${idx}"> <span>${window.escapeHTML(mean)}</span></label>`;
+                    html += `<label class="test-option-label"><input type="radio" name="testQ${i}" value="${idx}"> <span>${window.escapeHTML(opt.ja)}</span></label>`;
                 });
                 html += `</div></div>`;
             });
@@ -2414,7 +2413,7 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
         };
 
         window.updateOverallProgress = function() {
-            const total = window.coursesData.length; 
+            const total = (window.coursesData || []).length; 
             const count = window.completedUnits.size; 
             const percent = total > 0 ? Math.round((count / total) * 100) : 0;
             document.getElementById('overallProgressBar').style.width = percent + '%'; 
@@ -2429,7 +2428,7 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
 
         window.renderVocab = function() {
             const container = document.getElementById('vocabContainer'); 
-            const items = window.vocabDb.filter(v => currentVocabLang === 'en' ? v.cat !== 'korean' : v.cat === 'korean');
+            const items = (window.vocabDb || []).filter(v => currentVocabLang === 'en' ? v.cat !== 'korean' : v.cat === 'korean');
             
             if(items.length === 0) { 
                 container.innerHTML = `<div class="empty-state">単語がありません。</div>`; 
@@ -2441,20 +2440,23 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 const isBm = isBookmarked(v.id);
                 const btnContent = isBm ? '<span style="color:#f59e0b; font-size:1.5rem;">★</span>' : '<span style="font-size:1.5rem;">☆</span>';
                 const lvlName = levelNamesJa[v.level] || 'TOPIK'; 
-                const meaning = v.ja; 
                 const blurClass = isBlurMode ? 'blur-meaning' : '';
                 const tagDisplay = v.isTopik ? `<span class="tag korean">TOPIK</span> 重要単語` : `<span class="tag level-${v.level}">${window.escapeHTML(lvlName)}</span> Unit ${v.unit}`;
 
-                html += `<tr><td style="text-align: center;"><button style="background:none; border:none; cursor:pointer;" onclick="toggleCourseBookmark('${v.id}')">${btnContent}</button></td><td style="font-weight: 600; color: var(--primary); font-size:1.1rem;">${window.escapeHTML(v.word)}</td><td><span class="${blurClass}">${window.escapeHTML(meaning)}</span></td><td>${tagDisplay}</td></tr>`;
+                html += `<tr><td style="text-align: center;"><button style="background:none; border:none; cursor:pointer;" onclick="toggleCourseBookmark('${v.id}')">${btnContent}</button></td><td style="font-weight: 600; color: var(--primary); font-size:1.1rem;">${window.escapeHTML(v.word)}</td><td><span class="${blurClass}">${window.escapeHTML(v.ja)}</span></td><td>${tagDisplay}</td></tr>`;
             });
             container.innerHTML = html + `</table>`;
         };
 
+        // フラッシュカード（MY単語帳での入れ替え状態も反映）
         let flashcardPool = []; 
         let currentFcIndex = 0;
+        let currentFcType = 'all';
+
         window.openFlashcardModal = function(type = 'all') {
+            currentFcType = type;
             if(type === 'all') { 
-                flashcardPool = window.vocabDb.filter(v => currentVocabLang === 'en' ? v.cat !== 'korean' : v.cat === 'korean'); 
+                flashcardPool = (window.vocabDb || []).filter(v => currentVocabLang === 'en' ? v.cat !== 'korean' : v.cat === 'korean'); 
             } else if (type === 'deck') { 
                 if(!window.currentDeckId) return; 
                 flashcardPool = window.userDecks[window.currentDeckId].words; 
@@ -2464,6 +2466,7 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 return; 
             }
             currentFcIndex = 0; 
+            document.getElementById('flashcardElement').classList.remove('flipped');
             document.getElementById('flashcardModal').classList.add('active'); 
             renderFlashcardContent();
         };
@@ -2475,8 +2478,10 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
         function renderFlashcardContent() {
             const levelNamesJa = { beginner: '初級', intermediate: '中級', advanced: '上級' };
             const item = flashcardPool[currentFcIndex];
-            document.getElementById('fcWord').innerText = item.word; 
-            document.getElementById('fcMeaning').innerText = item.ja;
+            const swap = (currentFcType === 'deck' && window.isDeckColumnsSwapped);
+
+            document.getElementById('fcWord').innerText = swap ? item.ja : item.word; 
+            document.getElementById('fcMeaning').innerText = swap ? item.word : item.ja;
             
             if(item.isCourseWord === undefined) { 
                 if (item.isTopik) {
@@ -2519,6 +2524,9 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             } 
         };
 
+        // ==========================================
+        // 韓国語タイピングテスト（数字・日付・時間）
+        // ==========================================
         let currentTestType = '';
         let currentTestQuestions = [];
         let currentTestIndex = 0;
@@ -2544,8 +2552,8 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             else if(type === 'times') titleText = "⏰ 韓国語時間テスト";
             document.getElementById('typing-test-main-title').innerText = titleText;
             
-            if (window.testPools.numbers.length === 0) {
-                initTestPools();
+            if (window.testPools && window.testPools.numbers.length === 0 && window.initTestPools) {
+                window.initTestPools();
             }
 
             currentTestQuestions = [...window.testPools[type]].sort(() => 0.5 - Math.random()).slice(0, 5);
@@ -2559,84 +2567,11 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             renderTypingQuestion();
         };
 
-        function initTestPools() {
-            function numToKo(num) {
-                if (num === 0) return '영';
-                const units = ['','일','이','삼','사','오','육','칠','팔','구'];
-                const positions = ['','십','백','천'];
-                let res = '';
-                let man = Math.floor(num / 10000);
-                let rest = num % 10000;
-                
-                function parse(n) {
-                    let str = '';
-                    let s = n.toString();
-                    for(let i=0; i<s.length; i++) {
-                        let digit = parseInt(s[i]);
-                        let p = s.length - i - 1;
-                        if(digit > 0) {
-                            if(digit !== 1 || p === 0) str += units[digit];
-                            str += positions[p];
-                        }
-                    }
-                    return str;
-                }
-                
-                if (man > 0) {
-                    if (man === 1) res += '만';
-                    else res += parse(man) + '만';
-                }
-                if (rest > 0) res += parse(rest);
-                return res;
-            }
-
-            let nums = [];
-            while(nums.length < 50) {
-                let n = (nums.length < 20) ? [1,2,3,4,5,6,7,8,9,10,11,12,20,30,40,50,100,1000,5000,10000][nums.length] : Math.floor(Math.random() * 99999) + 1;
-                if(!nums.some(x => x.ja === n.toString())) {
-                    nums.push({ ja: n.toString(), ko: numToKo(n), exp_ko: `숫자 ${n}은(는) 한국어로 '${numToKo(n)}'입니다.`, exp_ja: `数字 ${n} は韓国語で「${numToKo(n)}」と言います。` });
-                }
-            }
-            window.testPools.numbers = nums;
-
-            let dates = [];
-            while(dates.length < 50) {
-                let m = Math.floor(Math.random() * 12) + 1;
-                let d = Math.floor(Math.random() * 31) + 1;
-                if (m===2 && d>28) continue;
-                if ((m===4||m===6||m===9||m===11) && d>30) continue;
-                let mStr = numToKo(m) + '월'; if(m===6) mStr = '유월'; if(m===10) mStr = '시월';
-                let dStr = numToKo(d) + '일';
-                let id = `${m}月${d}日`;
-                if(!dates.some(x => x.ja === id)) {
-                    dates.push({ ja: id, ko: `${mStr} ${dStr}`, exp_ko: `한국어로 ${m}월은 '${mStr}', ${d}일은 '${dStr}'로 읽습니다.`, exp_ja: `韓国語で ${m}月 は「${mStr}」、${d}日 は「${dStr}」と読みます。` });
-                }
-            }
-            window.testPools.dates = dates;
-
-            let times = [];
-            const hours = ['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두'];
-            while(times.length < 50) {
-                let h = Math.floor(Math.random() * 12) + 1;
-                let m = Math.floor(Math.random() * 60);
-                let hStr = hours[h] + '시';
-                let mStr = m === 0 ? '정각' : numToKo(m) + '분';
-                let id = m === 0 ? `${h}時` : `${h}時${m}分`;
-                if(!times.some(x => x.ja === id)) {
-                    times.push({ ja: id, ko: `${hStr} ${mStr}`, exp_ko: `시간은 고유어 '${hours[h]}시', 분은 한자어 '${m === 0 ? '정각' : numToKo(m) + '분'}'으로 읽습니다.`, exp_ja: `時間は固有語「${hours[h]}시」、分は漢字語「${m === 0 ? '정각' : numToKo(m) + '분'}」で読みます。` });
-                }
-            }
-            window.testPools.times = times;
-        }
-
-        window.testPools = { numbers: [], dates: [], times: [] };
-
         window.speakTextByActor = function(text, actor, isKorean = false) {
             if (!('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
             const msg = new SpeechSynthesisUtterance(text);
             
-            // TTS 속도 설정 적용 (리스닝 문제용)
             const speedInput = document.getElementById('ttsSpeed');
             msg.rate = speedInput ? parseFloat(speedInput.value) : 0.85;
 
@@ -2686,8 +2621,6 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
                 const charCor = correctStr[i] || '';
                 if(charIn === charCor) {
                     html += `<span class="diff-correct">${window.escapeHTML(charIn)}</span>`;
-                } else if (charIn && charCor) {
-                    html += `<span class="diff-wrong">${window.escapeHTML(charIn)}</span>`;
                 } else if (charIn) {
                     html += `<span class="diff-wrong">${window.escapeHTML(charIn)}</span>`;
                 } else {
@@ -2732,9 +2665,7 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             document.getElementById('typing-explanation-box').style.display = 'block';
             document.getElementById('typing-answer-input').disabled = true;
             document.getElementById('btn-check-typing').style.display = 'none';
-            
-            const nextBtn = document.getElementById('btn-next-typing');
-            nextBtn.style.display = 'inline-block';
+            document.getElementById('btn-next-typing').style.display = 'inline-block';
         };
 
         window.nextTypingQuestion = function() {
@@ -2780,9 +2711,8 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             userAnswersHistory.forEach((item, index) => {
                 const isCorrectStr = item.isCorrect ? '✅ O' : '❌ X';
                 const statusClass = item.isCorrect ? 'correct' : 'incorrect';
-                
                 let answerDisplay = item.isCorrect 
-                    ? `<span style="text-decoration: none;">${window.escapeHTML(item.userAnswer)}</span>` 
+                    ? `<span>${window.escapeHTML(item.userAnswer)}</span>` 
                     : `${item.diffOutput}`;
                     
                 const div = document.createElement('div');
@@ -2815,8 +2745,14 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             }
         });
 
+        // ==========================================
+        // AI チャット & AI 会話練習（Gemini API連携）
+        // ==========================================
         window.toggleAIChat = function() {
             const chatWindow = document.getElementById('ai-chat-window');
+            if (!chatWindow.classList.contains('active')) {
+                if (!ensureApiKeySet()) return;
+            }
             chatWindow.classList.toggle('active');
             if(chatWindow.classList.contains('active')) {
                 document.getElementById('ai-chat-input').focus();
@@ -2824,6 +2760,7 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
         };
 
         window.sendAIChat = function() {
+            if (!ensureApiKeySet()) return;
             const input = document.getElementById('ai-chat-input');
             const text = input.value.trim();
             if(!text) return;
@@ -2844,8 +2781,7 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             chatBody.appendChild(loadingDiv);
             chatBody.scrollTop = chatBody.scrollHeight;
 
-            const uiLangName = 'Japanese';
-            const sysPrompt = `You are 'Edupeng', a helpful language tutor bot. The user asks questions or provides text. If they provide text in English or Korean, correct their grammar and explain the meaning. If they ask a question, answer it concisely. ALWAYS reply in ${uiLangName} language. Start your response with a friendly greeting like "ペン！".`;
+            const sysPrompt = `You are 'Edupeng', a helpful language tutor bot. The user asks questions or provides text. If they provide text in English or Korean, correct their grammar and explain the meaning. If they ask a question, answer it concisely. ALWAYS reply in Japanese language. Start your response with a friendly greeting like "ペン！".`;
             
             const payloadHistory = [
                 { role: "user", parts: [{ text: `System Instruction: ${sysPrompt}\n\nUser input: ${text}` }] }
@@ -2880,8 +2816,9 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
 
         window.startAIConv = function() {
             if(!window.checkAuth()) return;
+            if(!ensureApiKeySet()) return;
+
             aiConvTargetLang = document.getElementById('ai-target-lang').value;
-            
             let sitVal = document.getElementById('ai-situation').value;
             let situation = "";
             if(sitVal === 'custom') {
@@ -2891,15 +2828,13 @@ B|B|2|명함 교환|名刺交換|Here is my business card.|제 명함입니다.|
             }
 
             const targetLangName = aiConvTargetLang === 'en' ? 'English' : 'Korean';
-            const uiLangName = 'Japanese';
-
             const systemPrompt = `You are 'Edupeng', a friendly language tutor character. 
 The user wants to practice speaking ${targetLangName} in the following situation: "${situation}".
 RULES:
 1. YOU MUST START AND LEAD the conversation naturally acting as a relevant character in the given situation (e.g., a barista, a clerk, or a passerby). Ask the first question.
 2. Speak ONLY in ${targetLangName} for the main dialogue.
 3. Keep your responses conversational and relatively short (1-2 sentences).
-4. If the user makes grammatical or vocabulary mistakes in ${targetLangName}, provide a gentle correction in ${uiLangName} using a line starting with "[Correction]: " (or "[교정]:"). 
+4. If the user makes grammatical or vocabulary mistakes in ${targetLangName}, provide a gentle correction in Japanese using a line starting with "[Correction]: ". 
 5. Otherwise, just continue the roleplay naturally.`;
 
             aiConvHistory = [{ role: "user", parts: [{ text: "System Instruction: " + systemPrompt + "\nPlease start the roleplay now." }] }];
@@ -2908,7 +2843,6 @@ RULES:
             document.getElementById('ai-conv-chat-area').style.display = 'flex';
             document.getElementById('ai-conv-score-area').style.display = 'none';
             document.getElementById('ai-conv-msg-list').innerHTML = '';
-            
             document.getElementById('ai-conv-header-ui').classList.add('chat-active');
             
             const loadingId = 'loading-start-' + Date.now();
@@ -2923,8 +2857,8 @@ RULES:
                 aiConvHistory.push({ role: "model", parts: [{ text: respText }] });
                 appendAiConvBubble('ai', respText);
                 
-                if(respText && !respText.includes("오류") && !respText.includes("エラー")) {
-                    window.speakTextByActor(respText.split(/\[Correction\]|\[교정\]/i)[0], 'A', aiConvTargetLang === 'ko');
+                if(respText && !respText.includes("エラー")) {
+                    window.speakTextByActor(respText.split(/\[Correction\]/i)[0], 'A', aiConvTargetLang === 'ko');
                 }
                 setTimeout(() => document.getElementById('ai-conv-chat-input').focus(), 100);
             });
@@ -2937,7 +2871,6 @@ RULES:
             
             appendAiConvBubble('user', text);
             input.value = '';
-            
             aiConvHistory.push({ role: "user", parts: [{ text: text }] });
             
             const loadingId = 'loading-' + Date.now();
@@ -2952,8 +2885,8 @@ RULES:
                 aiConvHistory.push({ role: "model", parts: [{ text: respText }] });
                 appendAiConvBubble('ai', respText);
                 
-                if(respText && !respText.includes("오류") && !respText.includes("エラー")) {
-                    window.speakTextByActor(respText.split(/\[Correction\]|\[교정\]/i)[0], 'A', aiConvTargetLang === 'ko');
+                if(respText && !respText.includes("エラー")) {
+                    window.speakTextByActor(respText.split(/\[Correction\]/i)[0], 'A', aiConvTargetLang === 'ko');
                 }
                 setTimeout(() => document.getElementById('ai-conv-chat-input').focus(), 100);
             });
@@ -2967,8 +2900,6 @@ RULES:
             
             let safeText = window.escapeHTML(text);
             let formattedText = safeText.replace(/(\[Correction.*?\]:)/gi, '<strong style="color: #ea580c; display:block; margin-top:8px; font-size: 0.85rem;">$1</strong>');
-            formattedText = formattedText.replace(/(\[교정.*?\]:)/gi, '<strong style="color: #ea580c; display:block; margin-top:8px; font-size: 0.85rem;">$1</strong>');
-            
             if (text.includes("typing-indicator")) formattedText = text;
             
             div.innerHTML = formattedText;
@@ -3010,14 +2941,13 @@ RULES:
             document.getElementById('ai-score-exp').innerText = "-";
             document.getElementById('ai-score-feedback').innerHTML = `<div class="typing-indicator" style="font-size:1.5rem; color:var(--primary);"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div><br><br><span style="color:var(--text-muted);">エデュペンが考え中です...</span>`;
 
-            const uiLangName = 'Japanese';
             const prompt = `The conversation has ended. Please evaluate the user's performance throughout the conversation.
 Analyze all of the user's messages.
 Provide the response EXACTLY in the following JSON format without any markdown wrapper:
 {
     "vocabScore": <number 0-100>,
     "expressionScore": <number 0-100>,
-    "feedback": "<overall detailed feedback string written in ${uiLangName}>"
+    "feedback": "<overall detailed feedback string written in Japanese>"
 }`;
             
             const tempHistory = [...aiConvHistory, { role: "user", parts: [{ text: prompt }] }];
@@ -3028,7 +2958,7 @@ Provide the response EXACTLY in the following JSON format without any markdown w
                     animateValue("ai-score-exp", 0, data.expressionScore || 0, 1000);
                     document.getElementById('ai-score-feedback').innerText = data.feedback || "Feedback generated."; 
                 } else {
-                    document.getElementById('ai-score-feedback').innerText = "評価結果を読み込めませんでした。";
+                    document.getElementById('ai-score-feedback').innerText = "評価結果を読み込めませんでした。APIキーを確認してください。";
                 }
             });
         };
@@ -3040,12 +2970,14 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             document.getElementById('ai-conv-chat-input').value = '';
         };
 
+        // 修正: 不要な文字 'ㅏ' を削除し、ユーザー保存APIキーを使用
         async function callGeminiAPI(history, callback) {
-            let apiUrl = '/api/chat';
-            if (window.GEMINI_API_KEY && window.GEMINI_API_KEY.trim() !== '') {
-                apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${window.GEMINI_API_KEY}`;
+            if (!window.GEMINI_API_KEY || window.GEMINI_API_KEY.trim() === '') {
+                callback("エラー: Gemini APIキーが設定されていません。上部の「API設定」から登録してください。");
+                return;
             }
 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(window.GEMINI_API_KEY.trim())}`;
             const payload = { contents: history };
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 15000); 
@@ -3058,11 +2990,11 @@ Provide the response EXACTLY in the following JSON format without any markdown w
                     signal: controller.signal
                 });
                 clearTimeout(timeoutId);
-                ㅏ
+                
                 if (!response.ok) {
                     const errorData = await response.text();
-                    alert(`❌ サーバー通信エラー！\nステータスコード: ${response.status}\n\n詳細理由:\n${errorData}`);
-                    throw new Error("API Response Error");
+                    console.error("API Error:", response.status, errorData);
+                    throw new Error(`HTTP ${response.status}`);
                 }
                 
                 const result = await response.json();
@@ -3074,16 +3006,17 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             } catch (e) {
                 console.error("通信エラー:", e);
                 clearTimeout(timeoutId);
-                callback("エラーが発生しました。しばらくしてからもう一度お試しください。");
+                callback("エラーが発生しました。APIキーが正しいか確認し、しばらくしてからもう一度お試しください。");
             }
         }
         
         async function callGeminiJSON(history, callback) {
-            let apiUrl = '/api/chat';
-            if (window.GEMINI_API_KEY && window.GEMINI_API_KEY.trim() !== '') {
-                apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${window.GEMINI_API_KEY}`;
+            if (!window.GEMINI_API_KEY || window.GEMINI_API_KEY.trim() === '') {
+                callback(null);
+                return;
             }
 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(window.GEMINI_API_KEY.trim())}`;
             const payload = { 
                 contents: history,
                 generationConfig: {
@@ -3133,7 +3066,7 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             let range = end - start;
             let current = start;
             let increment = end > start ? 1 : -1;
-            let stepTime = Math.abs(Math.floor(duration / range));
+            let stepTime = Math.max(10, Math.abs(Math.floor(duration / range)));
             let obj = document.getElementById(id);
             
             timerRegistry[id] = setInterval(function() {
@@ -3146,62 +3079,6 @@ Provide the response EXACTLY in the following JSON format without any markdown w
             }, stepTime);
         }
 
-        window.renderAdminPanel = async function() {
-            const tbody = document.getElementById('adminUsersTable');
-            if(!tbody) return;
-            
-            let html = `<tr><th>ID</th><th>名前</th><th>学習ユニット</th><th>テスト(数字/日付/時間)</th><th style="width: 160px;">管理</th></tr>`;
-            tbody.innerHTML = html + `<tr><td colspan="5" style="text-align:center; padding: 20px;">データを読み込み中...</td></tr>`;
-
-            try {
-                const q = query(collection(db, "users"), limit(50));
-                const querySnapshot = await getDocs(q);
-                html = `<tr><th>ID</th><th>名前</th><th>学習ユニット</th><th>テスト(数字/日付/時間)</th><th style="width: 160px;">管理</th></tr>`;
-                
-                window.usersDbCache = {}; 
-                querySnapshot.forEach((docSnap) => {
-                    const u = docSnap.data();
-                    window.usersDbCache[u.uid] = u;
-                    const unitsCount = (u.completedUnits || []).length;
-                    const tc = u.testCounts || {numbers:0, dates:0, times:0};
-                    
-                    let topikSummary = '<span style="color:var(--text-muted)">なし</span>';
-                    if (u.history) {
-                        let topikScores = [];
-                        const sortedDates = Object.keys(u.history).sort();
-                        sortedDates.forEach(date => {
-                            u.history[date].forEach(r => {
-                                if (r.type && r.type.startsWith('topik')) {
-                                    topikScores.push(`${r.score}/${r.total}`);
-                                }
-                            });
-                        });
-                        if (topikScores.length > 0) {
-                            topikSummary = topikScores.slice(-2).join(', ');
-                        }
-                    }
-
-                    html += `<tr>
-                        <td>${window.escapeHTML(u.email ? u.email.split('@')[0] : 'Unknown')}</td>
-                        <td>${window.escapeHTML(u.name || '-')}</td>
-                        <td>${unitsCount}個 完了</td>
-                        <td style="font-size: 0.95rem;">
-                            ${tc.numbers} / ${tc.dates} / ${tc.times} <br>
-                            <small style="color:var(--primary); font-weight:bold;">TOPIK: ${topikSummary}</small>
-                        </td>
-                        <td style="white-space: nowrap;">
-                            <button class="btn-control" style="padding:4px 8px; font-size:0.8rem;" onclick="openAdminUserModal('${u.uid}')">詳細</button>
-                            ${u.role !== 'admin' ? `<button class="btn-logout" style="padding:4px 8px; font-size:0.8rem; margin-left:4px;" onclick="deleteUser('${u.uid}')">削除</button>` : ''}
-                        </td>
-                    </tr>`;
-                });
-                tbody.innerHTML = html;
-            } catch(e) {
-                console.error(e);
-                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:red; padding: 20px;">権限がないか、データを読み込めませんでした。</td></tr>`;
-            }
-        };
-
         window.openAdminUserModal = function(uid) {
             const u = window.usersDbCache[uid];
             if(!u) return;
@@ -3210,6 +3087,7 @@ Provide the response EXACTLY in the following JSON format without any markdown w
                 <div style="background: var(--bg-color); padding: 16px; border-radius: 8px; margin-bottom: 16px;">
                     <strong>👤 メールアドレス:</strong> ${window.escapeHTML(u.email)} <br>
                     <strong>👤 名前(ニックネーム):</strong> ${window.escapeHTML(u.name || '-')} <br>
+                    <strong>🔑 APIキー登録:</strong> ${u.geminiApiKey ? '登録済み' : '未登録'} <br>
                     <strong>🕒 最終ログイン:</strong> ${u.lastLogin ? new Date(u.lastLogin).toLocaleString() : '記録なし'} <br>
                 </div>
                 
@@ -3239,23 +3117,9 @@ Provide the response EXACTLY in the following JSON format without any markdown w
         window.closeAdminUserModal = function() {
             document.getElementById('adminUserModal').classList.remove('active');
         };
-
-        window.deleteUser = async function(uid) {
-            const u = window.usersDbCache[uid];
-            if(!u) return;
-            
-            if(u.role === 'admin') return window.customAlert("管理者アカウントは削除できません。");
-            
-            if(confirm(`[${u.email}] ユーザーの全学習データを削除(初期化)しますか？`)) {
-                try {
-                    await deleteDoc(doc(db, "users", uid));
-                    window.customAlert("✅ ユーザーの学習データが初期化されました。");
-                    window.renderAdminPanel();
-                } catch(e) {
-                    window.customAlert("❌ 削除失敗: 権限がありません。");
-                }
-            }
-        };
-
-        window.initApp();
     </script>
+
+    <!-- 3. 最後にFirebase認証＆DBモジュールを読み込み（読み込み完了後に自動で initApp が走ります） -->
+    <script type="module" src="./auth_db.js"></script>
+</body>
+</html>
