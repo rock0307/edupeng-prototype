@@ -179,11 +179,12 @@
         @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
         .tag { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; margin-bottom: 8px; margin-right: 4px; }
-        .level-beginner { background: var(--success-bg); color: var(--success-text); }
-        .level-intermediate { background: var(--warning-bg); color: var(--warning-text); }
-        .level-advanced { background: var(--danger-bg); color: var(--danger-text); }
-        .tag.casual { background: #dbeafe; color: #1e40af; }
-        .tag.business { background: #fce7f3; color: #be185d; }
+        .level-beginner, .level-b1 { background: var(--success-bg); color: var(--success-text); }
+        .level-intermediate, .level-b2 { background: var(--warning-bg); color: var(--warning-text); }
+        .level-advanced, .level-c1 { background: var(--danger-bg); color: var(--danger-text); }
+        .level-c2 { background: #ede9fe; color: #5b21b6; }
+        .tag.casual, .tag.level_b1, .tag.level_b2 { background: #dbeafe; color: #1e40af; }
+        .tag.business, .tag.level_c1, .tag.level_c2 { background: #fce7f3; color: #be185d; }
         .tag.korean { background: #ffedd5; color: #c2410c; }
 
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
@@ -451,8 +452,10 @@
             <div class="nav-item main-tab active" onclick="nav('dashboard')" id="nav-dashboard">🏠 ホーム</div>
             
             <div class="nav-category" id="cat-eng">🇺🇸 英語学習</div>
-            <div class="nav-item" onclick="nav('casual')" id="nav-casual">☕ 日常会話</div>
-            <div class="nav-item" onclick="nav('business')" id="nav-business">💼 ビジネス会話</div>
+            <div class="nav-item" onclick="nav('level_b1')" id="nav-level-b1">📘 LEVEL B1</div>
+            <div class="nav-item" onclick="nav('level_b2')" id="nav-level-b2">📗 LEVEL B2</div>
+            <div class="nav-item" onclick="nav('level_c1')" id="nav-level-c1">📙 LEVEL C1</div>
+            <div class="nav-item" onclick="nav('level_c2')" id="nav-level-c2">📕 LEVEL C2</div>
             
             <div class="nav-category" id="cat-topik">📝 TOPIK</div>
             <div class="nav-item" onclick="nav('topik_integrated')" id="nav-topik-integrated">📖 TOPIK Ⅰ</div>
@@ -2122,6 +2125,8 @@
         // ナビゲーション・レッスン・テスト・フラッシュカード
         // ==========================================
         window.currentLesson = null;
+        const cefrLevelTabs = ['level_b1', 'level_b2', 'level_c1', 'level_c2'];
+
         window.nav = function(sectionId) {
             if (sectionId === 'ai_conv' || sectionId === 'bookmarks_eng' || sectionId === 'bookmarks_kor') {
                 if(!window.checkAuth()) return;
@@ -2157,14 +2162,14 @@
                 document.getElementById('sidebarBackdrop').classList.remove('active');
             }
             
-            if (sectionId === 'dashboard' || sectionId === 'casual' || sectionId === 'business' || sectionId === 'korean') { 
+            if (sectionId === 'dashboard' || cefrLevelTabs.includes(sectionId) || sectionId === 'korean') { 
                 document.getElementById('dashboard').classList.add('active'); 
                 
                 if (sectionId === 'dashboard') {
                     document.getElementById('filterContainer').style.display = 'none';
                     document.getElementById('courseGrid').style.display = 'none';
                 } else {
-                    document.getElementById('filterContainer').style.display = sectionId === 'korean' ? 'none' : 'flex';
+                    document.getElementById('filterContainer').style.display = (sectionId === 'korean' || cefrLevelTabs.includes(sectionId)) ? 'none' : 'flex';
                     document.getElementById('courseGrid').style.display = 'grid';
                     window.renderCourses(sectionId);
                 }
@@ -2213,21 +2218,32 @@
             const levelVal = document.getElementById('levelFilter').value || 'all'; 
             let list = window.coursesData || [];
             
-            if (catFilter !== 'all' && catFilter !== 'dashboard') list = list.filter(c => c.cat === catFilter); 
-            else list = list.filter(c => c.cat !== 'korean'); 
+            if (catFilter !== 'all' && catFilter !== 'dashboard') {
+                list = list.filter(c => c.cat === catFilter || c.level === catFilter.replace('level_', '')); 
+            } else {
+                list = list.filter(c => c.cat !== 'korean'); 
+            }
 
-            if (levelVal !== 'all' && catFilter !== 'korean') list = list.filter(c => c.level === levelVal);
+            if (levelVal !== 'all' && catFilter !== 'korean' && !cefrLevelTabs.includes(catFilter)) {
+                list = list.filter(c => c.level === levelVal);
+            }
 
-            const levelNamesJa = { beginner: '初級', intermediate: '中級', advanced: '上級' };
+            if (list.length === 0) {
+                container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">このレベルのコースは準備中です。</div>`;
+                return;
+            }
+
+            const levelNamesJa = { beginner: '初級', intermediate: '中級', advanced: '上級', b1: 'LEVEL B1', b2: 'LEVEL B2', c1: 'LEVEL C1', c2: 'LEVEL C2' };
+            const catNamesJa = { level_b1: 'LEVEL B1', level_b2: 'LEVEL B2', level_c1: 'LEVEL C1', level_c2: 'LEVEL C2', casual: '日常英語', business: 'ビジネス', korean: '韓国語' };
 
             list.forEach(item => {
                 const isCompleted = window.completedUnits.has(item.id); 
                 const topic = item.topicJa; 
-                const lvlName = levelNamesJa[item.level]; 
-                const catName = item.cat === 'casual' ? '日常英語' : (item.cat === 'business' ? 'ビジネス' : '韓国語');
+                const lvlName = levelNamesJa[item.level] || item.level.toUpperCase(); 
+                const catName = catNamesJa[item.cat] || '英語';
                 const tagColorClass = item.cat === 'korean' ? 'korean' : item.cat;
-                const title = `${lvlName} ${catName} Unit ${item.unit}: ${topic}`; 
-                const desc = `${lvlName} ${item.unit} ${topic} 学習`;
+                const title = `${catName} Unit ${item.unit}: ${topic}`; 
+                const desc = `${catName} Unit ${item.unit} ${topic} 学習`;
                 
                 const card = document.createElement('div'); 
                 card.className = 'card'; 
@@ -2243,10 +2259,11 @@
             document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active')); 
             document.getElementById('lesson').classList.add('active');
             
-            const levelNamesJa = { beginner: '初級', intermediate: '中級', advanced: '上級' };
+            const levelNamesJa = { beginner: '初級', intermediate: '中級', advanced: '上級', b1: 'LEVEL B1', b2: 'LEVEL B2', c1: 'LEVEL C1', c2: 'LEVEL C2' };
+            const catNamesJa = { level_b1: 'LEVEL B1', level_b2: 'LEVEL B2', level_c1: 'LEVEL C1', level_c2: 'LEVEL C2', casual: '日常英語', business: 'ビジネス', korean: '韓国語' };
             const topic = window.currentLesson.topicJa; 
-            const lvlName = levelNamesJa[window.currentLesson.level]; 
-            const catName = window.currentLesson.cat === 'casual' ? '日常英語' : (window.currentLesson.cat === 'business' ? 'ビジネス' : '韓国語');
+            const lvlName = levelNamesJa[window.currentLesson.level] || window.currentLesson.level.toUpperCase(); 
+            const catName = catNamesJa[window.currentLesson.cat] || '英語';
             const tagColorClass = window.currentLesson.cat === 'korean' ? 'korean' : window.currentLesson.cat;
             
             document.getElementById('lessonTitle').innerText = `${lvlName} Unit ${window.currentLesson.unit}: ${topic}`;
@@ -2430,7 +2447,7 @@
                 container.innerHTML = `<div class="empty-state">単語がありません。</div>`; 
                 return; 
             }
-            const levelNamesJa = { beginner: '初級', intermediate: '中級', advanced: '上級' };
+            const levelNamesJa = { beginner: '初級', intermediate: '中級', advanced: '上級', b1: 'LEVEL B1', b2: 'LEVEL B2', c1: 'LEVEL C1', c2: 'LEVEL C2' };
             let html = `<table class="vocab-table"><tr><th style="width: 60px; text-align: center;">保存</th><th>単語/表現</th><th>意味 / 解説</th><th>出典</th></tr>`;
             items.forEach(v => {
                 const isBm = isBookmarked(v.id);
@@ -2472,7 +2489,7 @@
         };
         
         function renderFlashcardContent() {
-            const levelNamesJa = { beginner: '初級', intermediate: '中級', advanced: '上級' };
+            const levelNamesJa = { beginner: '初級', intermediate: '中級', advanced: '上級', b1: 'LEVEL B1', b2: 'LEVEL B2', c1: 'LEVEL C1', c2: 'LEVEL C2' };
             const item = flashcardPool[currentFcIndex];
             const swap = (currentFcType === 'deck' && window.isDeckColumnsSwapped);
 
@@ -2483,7 +2500,7 @@
                 if (item.isTopik) {
                     document.getElementById('fcTag').innerText = `TOPIK 重要単語`;
                 } else {
-                    const lvlName = levelNamesJa[item.level]; 
+                    const lvlName = levelNamesJa[item.level] || item.level.toUpperCase(); 
                     document.getElementById('fcTag').innerText = `${lvlName} Unit ${item.unit}`;
                 }
             } else { 
