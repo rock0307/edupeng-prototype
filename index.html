@@ -71,13 +71,13 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Pretendard', -apple-system, sans-serif; }
         
         body, .sidebar, .top-bar, .card, .progress-card, .lesson-container, .lesson-subbox, .dialogue-row, .modal-card, .stat-card, .goal-container, .history-row, .ai-conv-container, .vocab-table, .deck-card, input, select, textarea, button,
-        .topik-select-box, .topik-question-text, .topik-choice-btn, .topik-review-item, .guide-card, .topik-result-card {
-            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+        .topik-select-box, .topik-question-text, .topik-choice-btn, .topik-review-item, .guide-card, .topik-result-card, .cefr-card, .chunk-btn, .chunk-dropzone {
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.15s ease;
         }
 
         body { display: flex; height: 100vh; background-color: var(--bg-color); color: var(--text-main); overflow: hidden; }
 
-        .sidebar, .btn-control, .btn-start, .nav-item, .logo, .deck-card, .btn-auth, .btn-icon, .btn-ai-action, .options-menu button, .topik-tab-btn {
+        .sidebar, .btn-control, .btn-start, .nav-item, .logo, .deck-card, .btn-auth, .btn-icon, .btn-ai-action, .options-menu button, .topik-tab-btn, .chunk-btn {
             user-select: none;
             -webkit-user-select: none;
         }
@@ -112,6 +112,7 @@
             .btn-ai-action:hover:not(:disabled) { background: var(--primary-hover); }
             .btn-ai-end:hover:not(:disabled) { background: var(--danger-text); }
             .chat-mic-btn:hover:not(:disabled) { background: var(--primary); color: white; border-color: var(--primary); }
+            .chunk-btn:hover:not(:disabled) { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 6px rgba(0,0,0,0.08); }
         }
 
         .main-wrapper { flex: 1; display: flex; flex-direction: column; overflow: hidden; position: relative; }
@@ -194,6 +195,37 @@
         .btn-start { display: block; width: 100%; padding: 10px 16px; background: var(--primary); color: white; border-radius: 6px; font-size: 0.95rem; border: none; cursor: pointer; text-align: center; font-weight: bold; }
         .btn-start:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
         .card-completed-badge { position: absolute; top: 16px; right: 16px; font-size: 1.2rem; }
+
+        /* ==========================================
+           CEFR B1~C2 3段階ビジネスカリキュラム専用スタイル
+           ========================================== */
+        .cefr-wrapper { max-width: 850px; margin: 0 auto; }
+        .cefr-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+        .cefr-step-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 2px solid var(--border); }
+        .cefr-step-badge { background: var(--primary); color: white; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; letter-spacing: 0.5px; }
+        .cefr-mission-box { background: var(--bg-color); border-left: 4px solid var(--primary); padding: 18px; border-radius: 8px; margin-bottom: 20px; line-height: 1.6; }
+        
+        /* Step 1: 1秒反応クイズ (TTSプレイヤー) */
+        .tts-player-box { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: linear-gradient(135deg, rgba(5, 150, 105, 0.08), rgba(37, 99, 235, 0.05)); border: 1px solid var(--primary); padding: 18px 20px; border-radius: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tts-script-reveal { margin-top: 10px; padding: 12px; background: var(--card-bg); border-radius: 8px; border: 1px dashed var(--border); font-size: 0.95rem; color: var(--text-main); display: none; }
+        
+        /* Step 2: Chunk Assembling */
+        .chunk-dropzone { min-height: 76px; background: var(--bg-color); border: 2px dashed var(--primary); border-radius: 12px; padding: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
+        .chunk-placeholder { color: var(--text-muted); font-size: 0.95rem; width: 100%; text-align: center; pointer-events: none; }
+        .chunk-pool { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 16px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 20px; }
+        .chunk-btn { padding: 10px 16px; background: var(--card-bg); border: 2px solid var(--border); border-radius: 8px; font-size: 1rem; font-weight: 600; color: var(--text-main); cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.04); }
+        .chunk-btn.in-zone { background: var(--actor-a); border-color: var(--primary); color: var(--actor-a-text); }
+        .chunk-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* Step 3: Nuance Upgrade */
+        .casual-box { background: var(--warning-bg); border: 1px solid var(--warning-border); color: var(--warning-text); padding: 16px 20px; border-radius: 10px; margin-bottom: 20px; }
+        .casual-box .label { font-size: 0.8rem; font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 4px; opacity: 0.85; }
+        .casual-box .sentence { font-size: 1.15rem; font-weight: bold; }
+
+        /* 共通解説・結果ボックス */
+        .cefr-feedback-box { display: none; padding: 18px; border-radius: 10px; margin-top: 20px; line-height: 1.6; border: 1px solid transparent; }
+        .cefr-feedback-box.correct { background: var(--success-bg); color: var(--success-text); border-color: var(--success-border); }
+        .cefr-feedback-box.incorrect { background: var(--danger-bg); color: var(--danger-text); border-color: var(--danger-border); }
 
         .lesson-container { background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; display: flex; flex-direction: column; gap: 24px; padding: 28px; max-width: 850px; margin: 0 auto; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
         .btn-control { padding: 8px 12px; background: var(--card-bg); color: var(--text-main); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-weight: 500; }
@@ -335,7 +367,7 @@
         .dark-mode .topik-question-text th { background: rgba(255,255,255,0.05); }
         
         .topik-choices-container { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
-        .topik-choice-btn { background-color: var(--card-bg); border: 2px solid var(--border); color: var(--text-main); text-align: left; padding: 16px 20px; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: 0.2s; }
+        .topik-choice-btn { background-color: var(--card-bg); border: 2px solid var(--border); color: var(--text-main); text-align: left; padding: 16px 20px; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: 0.2s; line-height: 1.5; }
         .topik-choice-btn:hover { background-color: var(--bg-color); }
         .topik-choice-btn.selected { border-color: var(--primary); font-weight: bold; background: rgba(5,150,105,0.05); }
         .topik-choice-btn.correct-choice { background-color: var(--success-bg) !important; border-color: var(--success-border) !important; color: var(--success-text) !important; font-weight:bold; }
@@ -408,7 +440,7 @@
             .stat-card { padding: 12px 6px; }
             .stat-num { font-size: 1.4rem; margin-top: 6px; }
             .deck-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-            .lesson-container { padding: 16px; }
+            .lesson-container, .cefr-card { padding: 16px; }
             .dialogue-row { flex-direction: column; align-items: flex-start; gap: 12px; }
             .dialogue-row .btn-icon { align-self: flex-end; margin-top: -30px; }
             .typing-test-container { padding: 16px; }
@@ -451,11 +483,11 @@
         <div class="nav-menu">
             <div class="nav-item main-tab active" onclick="nav('dashboard')" id="nav-dashboard">🏠 ホーム</div>
             
-            <div class="nav-category" id="cat-eng">🇺🇸 英語学習</div>
-            <div class="nav-item" onclick="nav('level_b1')" id="nav-level-b1">📘 LEVEL B1</div>
-            <div class="nav-item" onclick="nav('level_b2')" id="nav-level-b2">📗 LEVEL B2</div>
-            <div class="nav-item" onclick="nav('level_c1')" id="nav-level-c1">📙 LEVEL C1</div>
-            <div class="nav-item" onclick="nav('level_c2')" id="nav-level-c2">📕 LEVEL C2</div>
+            <div class="nav-category" id="cat-eng">🇺🇸 英語ビジネス実践 (B1〜C2)</div>
+            <div class="nav-item" onclick="openCefrSetup('b1')" id="nav-level-b1">📘 LEVEL B1 (基礎ビジネス)</div>
+            <div class="nav-item" onclick="openCefrSetup('b2')" id="nav-level-b2">📗 LEVEL B2 (実務交渉)</div>
+            <div class="nav-item" onclick="openCefrSetup('c1')" id="nav-level-c1">📙 LEVEL C1 (高度戦略)</div>
+            <div class="nav-item" onclick="openCefrSetup('c2')" id="nav-level-c2">📕 LEVEL C2 (経営・外交)</div>
             
             <div class="nav-category" id="cat-topik">📝 TOPIK</div>
             <div class="nav-item" onclick="nav('topik_integrated')" id="nav-topik-integrated">📖 TOPIK Ⅰ</div>
@@ -644,6 +676,139 @@
                         </select>
                     </div>
                     <div class="grid" id="courseGrid" style="display: none;"></div>
+                </div>
+            </div>
+
+            <!-- ==========================================
+                 CEFR B1~C2 3段階ビジネスカリキュラム セクション (TOPIK式モード選択＋ブックマーク対応)
+                 ========================================== -->
+            <div id="cefr_curriculum" class="section">
+                <div class="cefr-wrapper">
+                    <div class="header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px;">
+                        <div>
+                            <div style="display: flex; gap: 8px; align-items: center; margin-bottom: 8px;">
+                                <span id="cefr-level-badge" class="tag level-b1">LEVEL B1</span>
+                                <span class="tag business">ビジネス実践 3ステップ</span>
+                            </div>
+                            <h1 id="cefr-main-title">LEVEL B1 ビジネス実践カリキュラム</h1>
+                            <p id="cefr-main-sub">学習モード（全問題解答 / カスタマイズ）を選択して実践トレーニングを開始してください。</p>
+                        </div>
+                        <button class="btn-control" onclick="nav('dashboard')" style="font-weight: bold;">🏠 ホームへ</button>
+                    </div>
+
+                    <!-- ① モード選択画面 (TOPIKスタイル) -->
+                    <div id="cefr-start-section" style="display: block;">
+                        <h3 style="margin-bottom:12px; font-size:1.1rem; color:var(--text-main);">学習モード選択</h3>
+                        <div class="topik-mode-grid">
+                            <div class="topik-select-box selected" id="cefr-mode-all" onclick="selectCefrMode('all')">
+                                <div style="font-weight: bold; font-size:1.1rem; margin-bottom:4px;">全問題解答</div>
+                                <div style="font-size:0.85rem; color:var(--text-muted);" id="cefr-mode-all-desc">すべてのステップを順番に解く</div>
+                            </div>
+                            <div class="topik-select-box" id="cefr-mode-custom" onclick="selectCefrMode('custom')">
+                                <div style="font-weight: bold; font-size:1.1rem; margin-bottom:4px;">カスタマイズ</div>
+                                <div style="font-size:0.85rem; color:var(--text-muted);">各STEP・ブックマーク問題を選択</div>
+                            </div>
+                        </div>
+
+                        <!-- カスタマイズ選択オプション (STEP 1 / STEP 2 / STEP 3 / ブックマーク) -->
+                        <div id="cefr-custom-options" style="display: none; background:var(--bg-color); padding: 20px; border-radius: 12px; margin-bottom: 24px; border: 1px solid var(--border);">
+                            <h4 style="margin-bottom: 12px; color:var(--text-main);">出題タイプ（STEP・ブックマーク）選択</h4>
+                            <div class="topik-mode-grid" id="cefr-category-group" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 0;"></div>
+                        </div>
+
+                        <button class="btn-start" onclick="startCefrExam()" style="padding:14px; font-size:1.1rem;" id="btn-start-cefr">学習スタート 🚀</button>
+                    </div>
+
+                    <!-- ② 問題解答画面 -->
+                    <div id="cefr-quiz-section" style="display: none;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+                            <span id="cefr-progress-text" style="font-weight:bold; color:var(--text-muted);">進行度: 1 / -- 問</span>
+                            <span id="cefr-mode-badge" class="tag casual" style="margin:0;">全問題解答モード</span>
+                        </div>
+                        <div class="topik-progress-bar-container">
+                            <div id="cefr-progress-bar" class="topik-progress-bar" style="width: 0%;"></div>
+                        </div>
+
+                        <div class="cefr-card" id="cefr-quiz-card">
+                            <div class="cefr-step-header">
+                                <span class="cefr-step-badge" id="cefr-step-tag">STEP 1 • 1-Second Reaction Quiz</span>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span id="cefr-set-indicator" style="font-size: 0.9rem; font-weight: bold; color: var(--text-muted);">Set 1</span>
+                                    <button id="btn-cefr-bookmark" class="btn-icon" style="width: 42px; height: 42px; font-size: 1.25rem;" onclick="toggleCefrBookmark()" title="この問題をブックマークする">🔖</button>
+                                </div>
+                            </div>
+
+                            <!-- ミッション説明 -->
+                            <div class="cefr-mission-box" id="cefr-mission-text"></div>
+
+                            <!-- Step 1 전용: TTS 音声プレイヤー -->
+                            <div id="cefr-step1-audio" style="display: none;">
+                                <div class="tts-player-box">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <button class="btn-icon" style="background: var(--primary); color: white; border: none; width: 48px; height: 48px; font-size: 1.4rem;" onclick="playCefrTTS()" title="音声を再生">🔊</button>
+                                        <div>
+                                            <div style="font-weight: bold; font-size: 1.05rem;">音声を聞いて最適な応答を選択</div>
+                                            <div style="font-size: 0.85rem; color: var(--text-muted);">ボタンを押すと英語音声が再生されます</div>
+                                        </div>
+                                    </div>
+                                    <button class="btn-control" onclick="toggleCefrScript()" id="btn-toggle-script" style="font-size: 0.85rem;">👁️ スクリプト表示</button>
+                                </div>
+                                <div class="tts-script-reveal" id="cefr-script-box"></div>
+                            </div>
+
+                            <!-- Step 3 전용: Casual 表現表示 -->
+                            <div id="cefr-step3-casual" class="casual-box" style="display: none;">
+                                <span class="label">💬 基本表現 (Casual)</span>
+                                <div class="sentence" id="cefr-casual-sentence"></div>
+                            </div>
+
+                            <!-- Step 1 & Step 3 共通: 選択肢コンテナ -->
+                            <div id="cefr-choices-area" class="topik-choices-container" style="display: none;"></div>
+
+                            <!-- Step 2 전용: Chunk Assembling (Chunk Assembling) -->
+                            <div id="cefr-step2-chunk" style="display: none;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                    <span style="font-size: 0.9rem; font-weight: bold; color: var(--primary);">🧩 組み立てエリア（クリックで取消）</span>
+                                    <button class="btn-control" onclick="resetCefrChunks()" style="font-size: 0.8rem; padding: 4px 10px;">🔄 リセット</button>
+                                </div>
+                                <div class="chunk-dropzone" id="cefr-chunk-dropzone">
+                                    <span class="chunk-placeholder">下の単語ブロックを正しい語順でクリックしてください</span>
+                                </div>
+
+                                <div style="font-size: 0.9rem; font-weight: bold; color: var(--text-muted); margin-bottom: 8px;">📦 提示された単語ブロック</div>
+                                <div class="chunk-pool" id="cefr-chunk-pool"></div>
+                            </div>
+
+                            <!-- 解答確認 & 終了ボタン -->
+                            <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px;">
+                                <button class="btn-start" id="btn-cefr-check" onclick="checkCefrAnswer()" style="flex: 1; padding: 14px; font-size: 1.05rem;">解答を確認する</button>
+                                <button class="btn-control" onclick="backToCefrSetup()" style="padding: 14px; font-size: 0.95rem;">モード選択へ戻る</button>
+                            </div>
+
+                            <!-- 解説・出題意図フィードバック -->
+                            <div class="cefr-feedback-box" id="cefr-feedback-box"></div>
+
+                            <!-- 次の問題へボタン -->
+                            <button class="btn-start" id="btn-cefr-next" onclick="nextCefrQuestion()" style="display: none; background: #2563eb; padding: 14px; font-size: 1.05rem; margin-top: 16px;">次の問題へ ➔</button>
+                        </div>
+                    </div>
+
+                    <!-- ③ 完了サマリー画面 -->
+                    <div id="cefr-result-section" style="display: none; text-align: center;">
+                        <div class="cefr-card">
+                            <div style="font-size: 3.5rem; margin-bottom: 12px;">🎉</div>
+                            <h2 id="cefr-result-title" style="color: var(--primary); font-size: 1.7rem; margin-bottom: 8px;">LEVEL B1 トレーニング完了！</h2>
+                            <div id="cefr-result-score" style="font-size: 2.5rem; font-weight: 900; color: var(--primary); margin-bottom: 16px;">0 / 0 正解</div>
+                            <p id="cefr-result-sub" style="color: var(--text-muted); margin-bottom: 24px; font-size: 1rem;">各問題の解答結果とブックマーク状況を確認できます。</p>
+                            
+                            <div id="cefr-result-summary" style="text-align: left; background: var(--bg-color); padding: 20px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 24px;"></div>
+
+                            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                                <button class="btn-control" onclick="retryCefrExam()" style="padding: 14px 20px; font-weight: bold;">🔄 同じ条件でもう一度</button>
+                                <button class="btn-start" onclick="backToCefrSetup()" style="width: auto; padding: 14px 24px; font-size: 1.05rem;">モード選択へ戻る</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1101,8 +1266,7 @@
 
     <!-- 1. 問題・コースマスターデータを読み込み -->
     <script src="./data.js"></script>
-
-    <!-- 2. アプリメインロジック -->
+<!-- 2. アプリメインロジック -->
     <script>
         window.GEMINI_API_KEY = ""; 
 
@@ -1151,6 +1315,730 @@
                 sidebar.classList.add('open');
                 backdrop.classList.add('active');
             }
+        };
+
+        // ==========================================
+        // B1 ~ C2 3段階ビジネスカリキュラム データ & ロジック (TOPIK式モード選択＋ブックマーク対応)
+        // ==========================================
+        window.cefrCurriculumDb = {
+            b1: [
+                {
+                    id: "b1_s1",
+                    title: "Set 1: 会議のスケジュール調整 (Schedule Conflict)",
+                    step1: {
+                        script: "I'm afraid I have a schedule conflict for our meeting tomorrow at 3 PM. Can we push it back to 4 PM?",
+                        scriptJa: "明日の午後3時の会議に別の予定が重なっていまして。4時に後ろ倒しできますか？",
+                        mission: "話者のスケジュール変更の依頼に対して、ビジネスで最も自然な応答を選んでください。",
+                        choices: [
+                            { text: "No, I didn't push the button.", ja: "いいえ、私はボタンを押していません。", isCorrect: false },
+                            { text: "That works for me. I'll send an updated invite.", ja: "私の方は大丈夫です。更新された招待状をお送りしますね。", isCorrect: true },
+                            { text: "The meeting room is on the 4th floor.", ja: "会議室は4階にあります。", isCorrect: false }
+                        ],
+                        intent: "「have a schedule conflict（予定が重なる）」と「push it back（時間を後ろにずらす）」というビジネス頻出イディオムを瞬時に聞き取り、承諾する「That works for me」で返答できるかを評価します。"
+                    },
+                    step2: {
+                        mission: "相手に「今週の木曜日に会議を延期できるかお伺いしたいのですが」と丁寧に依頼する英文を組み立ててください。",
+                        chunks: ["we could", "I was wondering if", "to this Thursday", "push back the meeting"],
+                        answer: ["I was wondering if", "we could", "push back the meeting", "to this Thursday"],
+                        meaningJa: "今週の木曜日に会議を延期できるかお伺いしたいのですが。",
+                        intent: "助動詞を活用した丁寧な依頼表現「I was wondering if we could ~」の語順感覚（チャンク）を体得します。"
+                    },
+                    step3: {
+                        mission: "金曜日の会議に出席できなくなりました。「金曜日の会議に行けません」という意味を、上司や取引先に最もふさわしい丁寧なビジネストーンに変えてください。",
+                        casual: "I can't go to the meeting on Friday.",
+                        choices: [
+                            { text: "I am not going to the meeting on Friday.", ja: "私は金曜日の会議に行きません。（断定的すぎて失礼な印象）", isCorrect: false },
+                            { text: "I don't want to attend the meeting on Friday.", ja: "金曜日の会議に出席したくありません。（感情的・拒絶的）", isCorrect: false },
+                            { text: "I won't be able to make it to the meeting on Friday.", ja: "金曜日の会議に出席することが難しそうです。", isCorrect: true }
+                        ],
+                        intent: "「can't」の代わりに「won't be able to」で語気を和らげ、「go to」の代わりにネイティブがビジネスで多用する「make it to（都合をつけて出席する）」を使うニュアンスを学びます。"
+                    }
+                },
+                {
+                    id: "b1_s2",
+                    title: "Set 2: 締め切りの延長相談 (Deadline Extension)",
+                    step1: {
+                        script: "Could you possibly have the quarterly report ready by noon tomorrow?",
+                        scriptJa: "明日の正午までに四半期レポートを仕上げていただくことは可能でしょうか？",
+                        mission: "上司からの納期確認に対して、少し時間が欲しいときの適切なビジネス応答を選んでください。",
+                        choices: [
+                            { text: "I'm working on it right now, so I should have it on your desk by 11 AM.", ja: "今取り掛かっていますので、午前11時までにはデスクにお届けできるはずです。", isCorrect: true },
+                            { text: "Yes, the quarter has twenty-five cents.", ja: "はい、25セント硬貨があります。", isCorrect: false },
+                            { text: "I reported it to the police yesterday.", ja: "昨日警察に届け出ました。", isCorrect: false }
+                        ],
+                        intent: "「have ~ ready（〜を準備・完成させる）」という使役構造を聞き取り、具体的な完了時刻を添えて安心感を与える応答力を養います。"
+                    },
+                    step2: {
+                        mission: "「明日まで提出期限を延ばしていただけると大変助かります」という丁寧な依頼文を組み立ててください。",
+                        chunks: ["if we could", "until tomorrow", "I'd really appreciate it", "extend the deadline"],
+                        answer: ["I'd really appreciate it", "if we could", "extend the deadline", "until tomorrow"],
+                        meaningJa: "明日まで提出期限を延ばしていただけると大変助かります。",
+                        intent: "「I'd really appreciate it if ~（〜していただけると大変感謝します）」という感謝を先出しするビジネス定番構文を身につけます。"
+                    },
+                    step3: {
+                        mission: "資料の確認を急いでほしいとき、「早くこれを見て」というカジュアルな表現を丁寧なビジネス表現にアップグレードしてください。",
+                        casual: "Look at this file quickly.",
+                        choices: [
+                            { text: "You must read this file right now.", ja: "今すぐこのファイルを読まなければなりません。（命令調）", isCorrect: false },
+                            { text: "Could you please review this document at your earliest convenience?", ja: "お手すきの際にできるだけ早くこの書類をご確認いただけますでしょうか？", isCorrect: true },
+                            { text: "See this paper fast, please.", ja: "この紙を速く見てください。（不自然な直訳）", isCorrect: false }
+                        ],
+                        intent: "「look at」を「review（精査・確認する）」へ、「quickly」を「at your earliest convenience（ご都合のつき次第お早めに）」へ洗練させます。"
+                    }
+                }
+            ],
+            b2: [
+                {
+                    id: "b2_s1",
+                    title: "Set 1: プロジェクトの進捗遅延と対策 (Project Delay & Mitigation)",
+                    step1: {
+                        script: "We've hit a minor snag with the software integration. It might delay the launch by a couple of days.",
+                        scriptJa: "ソフトウェアの統合でちょっとした問題が発生しまして。リリースが2、3日遅れるかもしれません。",
+                        mission: "担当者からのトラブル報告に対して、プロジェクトマネージャーとして最も建設的な応答を選んでください。",
+                        choices: [
+                            { text: "Thanks for the heads-up. Let's touch base this afternoon to discuss a workaround.", ja: "事前の共有ありがとう。今日の午後にでも連絡を取り合って回避策を話し合いましょう。", isCorrect: true },
+                            { text: "I didn't hit anything with my car.", ja: "車で何もぶつけていませんよ。", isCorrect: false },
+                            { text: "Let's launch the rocket next month.", ja: "来月ロケットを打ち上げましょう。", isCorrect: false }
+                        ],
+                        intent: "「hit a snag（暗礁に乗り上げる・問題が起きる）」を理解し、「heads-up（事前報告）」「touch base（連絡を取り合う）」「workaround（回避策）」といった実務ボキャブラリーで即応します。"
+                    },
+                    step2: {
+                        mission: "「追加費用が発生しない限り、その提案に同意します」という条件付きの合意文を組み立ててください。",
+                        chunks: ["there are no", "We are on board", "additional costs", "with the proposal provided that"],
+                        answer: ["We are on board", "with the proposal provided that", "there are no", "additional costs"],
+                        meaningJa: "追加費用が発生しないという条件で、その提案に賛成です。",
+                        intent: "「be on board with ~（〜に賛成・参画する）」と接続詞句「provided that ~（〜という条件で）」の論理的な語順を習得します。"
+                    },
+                    step3: {
+                        mission: "「その案は予算オーバーだから無理です」という直接的な拒絶を、交渉を壊さないビジネストーンにアップグレードしてください。",
+                        casual: "We can't do that because it's too expensive.",
+                        choices: [
+                            { text: "Your price is way too high for us.", ja: "あなたの価格は私たちには高すぎます。（角が立つ表現）", isCorrect: false },
+                            { text: "That option isn't feasible given our current budget constraints.", ja: "現在の予算の制約を考慮すると、その選択肢は実現が難しい状況です。", isCorrect: true },
+                            { text: "We don't have money to buy that.", ja: "それを買うお金がありません。（稚拙な表現）", isCorrect: false }
+                        ],
+                        intent: "「can't do」を「isn't feasible（実現可能ではない）」に、「too expensive」を「given our current budget constraints（現在の予算制約を踏まえると）」へ格上げします。"
+                    }
+                }
+            ],
+            c1: [
+                {
+                    id: "c1_s1",
+                    title: "Set 1: 契約条件の再交渉と妥協点 (Contract Renegotiation)",
+                    step1: {
+                        script: "While we value our long-standing partnership, we're struggling to absorb the rising logistics costs without adjusting our pricing tiers.",
+                        scriptJa: "長年のパートナーシップは重視しておりますが、価格帯を調整せずに上昇し続ける物流コストを吸収するのは厳しい状況です。",
+                        mission: "取引先からの値上げ打診に対して、交渉の余地を残しつつ冷静に応じる発言を選んでください。",
+                        choices: [
+                            { text: "I understand the market pressures you're facing. Let's review the volume commitments to see where we can find middle ground.", ja: "御社が直面している市場の圧力は理解いたします。妥協点を見出せるよう、取引量の確約条件を見直してみましょう。", isCorrect: true },
+                            { text: "Logically speaking, the tier is completely absorbed.", ja: "論理的に言えば、その層は完全に吸収されています。", isCorrect: false },
+                            { text: "Please don't stand on the partner's ship.", ja: "パートナーの船の上に立たないでください。", isCorrect: false }
+                        ],
+                        intent: "「absorb costs（コストを吸収する）」という財務・商談表現を聞き取り、「find middle ground（妥協点・折衷案を探る）」という高度な交渉フレーズで返す力を測ります。"
+                    },
+                    step2: {
+                        mission: "「双方にとって有益な合意に達することを確信しております」という洗練された交渉の締めくくり文を組み立ててください。",
+                        chunks: ["we can reach", "I am confident that", "mutually beneficial agreement", "a"],
+                        answer: ["I am confident that", "we can reach", "a", "mutually beneficial agreement"],
+                        meaningJa: "双方にとって有益な合意に達することができると確信しております。",
+                        intent: "コロケーション「reach a mutually beneficial agreement（互恵的な合意に達する）」を自然な語順で出力できるようにします。"
+                    },
+                    step3: {
+                        mission: "「契約書にサインする前に、その細かい部分をちゃんと確認したい」を、法務・役員レベルの表現にアップグレードしてください。",
+                        casual: "I want to check the small details before I sign the contract.",
+                        choices: [
+                            { text: "Let me look closely at the tiny words before signing.", ja: "サインする前に小さな文字を近くで見させてください。（幼稚な表現）", isCorrect: false },
+                            { text: "I'd like to scrutinize the fine print prior to executing the agreement.", ja: "契約を締結する前に、細則（契約条項）を精査させていただきたいと存じます。", isCorrect: true },
+                            { text: "I will check everything because I don't trust this paper.", ja: "この書類を信用していないので全て確認します。（敵対的）", isCorrect: false }
+                        ],
+                        intent: "「check」→「scrutinize（精査する）」、「small details」→「fine print（契約書の細則）」、「sign the contract」→「execute the agreement（契約を締結する）」というC1レベルの語彙置換を習得します。"
+                    }
+                }
+            ],
+            c2: [
+                {
+                    id: "c2_s1",
+                    title: "Set 1: 取締役会での戦略的ピボットとリスク説明 (Boardroom Strategic Pivot)",
+                    step1: {
+                        script: "Given the impending regulatory headwinds in the European market, pivoting our capital allocation toward APAC seems not just prudent, but imperative.",
+                        scriptJa: "欧州市場における差し迫った規制の逆風を踏まえると、資本配分をアジア太平洋地域へ転換することは、単に賢明であるだけでなく不可欠であると思われます。",
+                        mission: "経営会議での戦略転換の提言に対し、多角的な視点から議論を深める応答を選んでください。",
+                        choices: [
+                            { text: "I concur with the strategic rationale, though we must ensure we don't overextend our operational bandwidth during the transition.", ja: "その戦略的根拠には同意しますが、移行期間中に我々の業務キャパシティを過度に広げすぎないよう留意する必要があります。", isCorrect: true },
+                            { text: "The wind in Europe is blowing too hard for our capital.", ja: "ヨーロッパの風は私たちの資本にとって強すぎます。", isCorrect: false },
+                            { text: "Yes, let's pivot the table to face the other direction.", ja: "はい、テーブルを回転させて反対方向を向けましょう。", isCorrect: false }
+                        ],
+                        intent: "「regulatory headwinds（規制の逆風）」「imperative（不可欠な）」といった抽象度の高い経済語彙を即座に処理し、「concur（同意する）」「overextend operational bandwidth（業務許容範囲を過度に広げる）」で応じるネイティブ同等レベルの運用力を試します。"
+                    },
+                    step2: {
+                        mission: "「短期的な変動を乗り切りつつ、長期的な株主価値を最大化することに引き続き注力します」というIR・経営声明文を組み立ててください。",
+                        chunks: ["maximizing long-term shareholder value", "We remain committed to", "short-term volatility", "while navigating"],
+                        answer: ["We remain committed to", "maximizing long-term shareholder value", "while navigating", "short-term volatility"],
+                        meaningJa: "短期的な市場の変動を乗り切りつつ、長期的な株主価値の最大化に引き続き尽力いたします。",
+                        intent: "「remain committed to + 動名詞」と「navigate volatility（変動を乗り切る）」というエグゼクティブ特有の修辞構造を定着させます。"
+                    },
+                    step3: {
+                        mission: "「そのやり方は前にも失敗したから、もうやめたほうがいい」を、役員会議で反論角を立てずに軌道修正を促す表現にアップグレードしてください。",
+                        casual: "That way failed before, so we should stop doing it.",
+                        choices: [
+                            { text: "We failed last time, so doing it again is a bad idea.", ja: "前回失敗したので、またやるのは悪い考えです。（単調・批判的）", isCorrect: false },
+                            { text: "Historical precedent suggests that approach yields diminishing returns; perhaps we should recalibrate our strategy.", ja: "過去の前例からするとそのアプローチは収穫逓減（効果の減少）を招く傾向にあります。戦略を再調整すべきかもしれません。", isCorrect: true },
+                            { text: "Stop doing that old method immediately.", ja: "その古いやり方を直ちにやめなさい。（高圧的）", isCorrect: false }
+                        ],
+                        intent: "「failed before」を「Historical precedent suggests ~ yields diminishing returns（過去の前例は収穫逓減を示唆している）」へ、「stop doing it」を「recalibrate our strategy（戦略を再調整する）」へと昇華させるC2レベルの修辞技法を学びます。"
+                    }
+                }
+            ]
+        };
+
+        window.cefrState = {
+            level: 'b1',
+            mode: 'all',       // 'all' | 'custom'
+            category: 'step1', // 'step1' | 'step2' | 'step3' | 'bookmark'
+            questions: [],     // フラット化された問題オブジェクト配列
+            currentIndex: 0,
+            selectedChoiceIdx: null,
+            assembledChunks: [],
+            isAnswered: false,
+            results: []
+        };
+
+        // レベル内の全問題をフラットな配列に展開するヘルパー
+        function getFlattenedCefrQuestions(level) {
+            const sets = window.cefrCurriculumDb[level] || [];
+            const flat = [];
+            sets.forEach((setObj, sIdx) => {
+                const baseId = setObj.id || `${level}_s${sIdx + 1}`;
+                if (setObj.step1) {
+                    flat.push({
+                        qId: `${baseId}_step1`,
+                        level: level,
+                        step: 1,
+                        setTitle: setObj.title,
+                        data: setObj.step1
+                    });
+                }
+                if (setObj.step2) {
+                    flat.push({
+                        qId: `${baseId}_step2`,
+                        level: level,
+                        step: 2,
+                        setTitle: setObj.title,
+                        data: setObj.step2
+                    });
+                }
+                if (setObj.step3) {
+                    flat.push({
+                        qId: `${baseId}_step3`,
+                        level: level,
+                        step: 3,
+                        setTitle: setObj.title,
+                        data: setObj.step3
+                    });
+                }
+            });
+            return flat;
+        }
+
+        // ブックマーク判定・トグル（英語MY単語帳 default_eng と連携）
+        function isCefrBookmarked(qId) {
+            if (!window.userDecks || !window.userDecks['default_eng']) return false;
+            return window.userDecks['default_eng'].words.some(w => w.id === qId);
+        }
+
+        window.toggleCefrBookmark = function() {
+            if (!window.checkAuth()) return;
+            window.ensureDefaultDeck();
+
+            const qItem = window.cefrState.questions[window.cefrState.currentIndex];
+            if (!qItem) return;
+
+            const deck = window.userDecks['default_eng'];
+            const existingIdx = deck.words.findIndex(w => w.id === qItem.qId);
+            const btn = document.getElementById('btn-cefr-bookmark');
+
+            if (existingIdx >= 0) {
+                deck.words.splice(existingIdx, 1);
+                updateCefrBookmarkButtonUI(false);
+                window.customAlert("ブックマークを解除しました。");
+            } else {
+                let wordTitle = "";
+                let meaningText = "";
+                const lvlUpper = qItem.level.toUpperCase();
+
+                if (qItem.step === 1) {
+                    const ans = qItem.data.choices.find(c => c.isCorrect);
+                    wordTitle = `[${lvlUpper} Step1] ${qItem.data.script}`;
+                    meaningText = ans ? `${ans.text} (${ans.ja})` : qItem.data.scriptJa;
+                } else if (qItem.step === 2) {
+                    wordTitle = `[${lvlUpper} Step2] ${qItem.data.answer.join(' ')}.`;
+                    meaningText = qItem.data.meaningJa;
+                } else if (qItem.step === 3) {
+                    const ans = qItem.data.choices.find(c => c.isCorrect);
+                    wordTitle = `[${lvlUpper} Step3] ${ans ? ans.text : qItem.data.casual}`;
+                    meaningText = `Casual: ${qItem.data.casual} → ${ans ? ans.ja : ''}`;
+                }
+
+                deck.words.push({
+                    id: qItem.qId,
+                    word: wordTitle,
+                    ko: meaningText,
+                    ja: meaningText,
+                    isCourseWord: true
+                });
+                updateCefrBookmarkButtonUI(true);
+                window.customAlert("🔖 英語MY単語帳に問題をブックマークしました！");
+            }
+
+            window.saveUserData();
+            // モード選択画面のカウントも裏で更新
+            renderCefrCategories();
+        };
+
+        function updateCefrBookmarkButtonUI(bookmarked) {
+            const btn = document.getElementById('btn-cefr-bookmark');
+            if (!btn) return;
+            if (bookmarked) {
+                btn.style.background = 'var(--warning-bg)';
+                btn.style.color = 'var(--warning-text)';
+                btn.style.borderColor = 'var(--warning-border)';
+            } else {
+                btn.style.background = 'var(--bg-color)';
+                btn.style.color = 'var(--text-muted)';
+                btn.style.borderColor = 'var(--border)';
+            }
+        }
+
+        // レベル選択時：TOPIK同様のセットアップ（モード選択）画面を開く
+        window.openCefrSetup = function(level) {
+            window.cefrState.level = level.toLowerCase();
+            window.cefrState.mode = 'all';
+            window.cefrState.category = 'step1';
+
+            window.activeTab = 'level_' + window.cefrState.level;
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            const navEl = document.getElementById('nav-level-' + window.cefrState.level);
+            if (navEl) navEl.classList.add('active');
+
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('cefr_curriculum').classList.add('active');
+
+            if (window.innerWidth <= 768) {
+                document.getElementById('appSidebar').classList.remove('open');
+                document.getElementById('sidebarBackdrop').classList.remove('active');
+            }
+
+            const lvlUpper = window.cefrState.level.toUpperCase();
+            const badge = document.getElementById('cefr-level-badge');
+            badge.className = `tag level-${window.cefrState.level}`;
+            badge.innerText = `LEVEL ${lvlUpper}`;
+            document.getElementById('cefr-main-title').innerText = `LEVEL ${lvlUpper} ビジネス実践カリキュラム`;
+
+            const allQ = getFlattenedCefrQuestions(window.cefrState.level);
+            document.getElementById('cefr-mode-all-desc').innerText = `すべてのステップを順番に解く (全${allQ.length}問)`;
+
+            window.selectCefrMode('all');
+            renderCefrCategories();
+
+            document.getElementById('cefr-start-section').style.display = 'block';
+            document.getElementById('cefr-quiz-section').style.display = 'none';
+            document.getElementById('cefr-result-section').style.display = 'none';
+            document.getElementById('mainContentScroll').scrollTop = 0;
+        };
+
+        window.backToCefrSetup = function() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            window.openCefrSetup(window.cefrState.level);
+        };
+
+        window.selectCefrMode = function(mode) {
+            window.cefrState.mode = mode;
+            ['all', 'custom'].forEach(m => {
+                const box = document.getElementById(`cefr-mode-${m}`);
+                if (box) box.classList.toggle('selected', mode === m);
+            });
+            const customArea = document.getElementById('cefr-custom-options');
+            if (customArea) {
+                customArea.style.display = mode === 'custom' ? 'block' : 'none';
+            }
+            if (mode === 'custom') {
+                renderCefrCategories();
+            }
+        };
+
+        window.renderCefrCategories = function() {
+            const level = window.cefrState.level;
+            const allQ = getFlattenedCefrQuestions(level);
+            const container = document.getElementById('cefr-category-group');
+            if (!container) return;
+
+            const s1Count = allQ.filter(q => q.step === 1).length;
+            const s2Count = allQ.filter(q => q.step === 2).length;
+            const s3Count = allQ.filter(q => q.step === 3).length;
+            const bmCount = allQ.filter(q => isCefrBookmarked(q.qId)).length;
+
+            const options = [
+                { key: 'step1', title: '🎧 STEP 1: 1-Second Reaction Quiz', desc: `リスニング瞬発応答 (${s1Count}問)` },
+                { key: 'step2', title: '🧩 STEP 2: Chunk Assembling', desc: `語順チャンク組み立て (${s2Count}問)` },
+                { key: 'step3', title: '✨ STEP 3: Nuance Upgrade', desc: `ビジネストーン洗練 (${s3Count}問)` },
+                { key: 'bookmark', title: '🔖 ブックマーク問題', desc: `保存した問題のみ (${bmCount}問)` }
+            ];
+
+            container.innerHTML = '';
+            options.forEach(opt => {
+                const box = document.createElement('div');
+                box.className = `topik-select-box ${window.cefrState.category === opt.key ? 'selected' : ''}`;
+                box.innerHTML = `
+                    <div style="font-weight:bold; margin-bottom:4px; font-size:0.95rem;">${opt.title}</div>
+                    <div style="font-size:0.85rem; color:var(--text-muted);">${opt.desc}</div>
+                `;
+                box.onclick = () => {
+                    window.cefrState.category = opt.key;
+                    Array.from(container.children).forEach(c => c.classList.remove('selected'));
+                    box.classList.add('selected');
+                };
+                container.appendChild(box);
+            });
+        };
+
+        window.startCefrExam = function() {
+            const state = window.cefrState;
+            const allQ = getFlattenedCefrQuestions(state.level);
+            let filtered = [];
+
+            if (state.mode === 'all') {
+                filtered = [...allQ];
+                document.getElementById('cefr-mode-badge').innerText = '全問題解答モード';
+            } else {
+                if (state.category === 'step1') {
+                    filtered = allQ.filter(q => q.step === 1);
+                    document.getElementById('cefr-mode-badge').innerText = 'カスタマイズ: STEP 1';
+                } else if (state.category === 'step2') {
+                    filtered = allQ.filter(q => q.step === 2);
+                    document.getElementById('cefr-mode-badge').innerText = 'カスタマイズ: STEP 2';
+                } else if (state.category === 'step3') {
+                    filtered = allQ.filter(q => q.step === 3);
+                    document.getElementById('cefr-mode-badge').innerText = 'カスタマイズ: STEP 3';
+                } else if (state.category === 'bookmark') {
+                    if (!window.checkAuth()) return;
+                    filtered = allQ.filter(q => isCefrBookmarked(q.qId));
+                    if (filtered.length === 0) {
+                        window.customAlert("🔖 このレベルでブックマークされた問題がまだありません。\n問題画面の「🔖」ボタンから保存してください。");
+                        return;
+                    }
+                    document.getElementById('cefr-mode-badge').innerText = 'カスタマイズ: ブックマーク';
+                }
+            }
+
+            if (filtered.length === 0) {
+                window.customAlert("該当する問題がありません。");
+                return;
+            }
+
+            state.questions = filtered;
+            state.currentIndex = 0;
+            state.results = [];
+
+            document.getElementById('cefr-start-section').style.display = 'none';
+            document.getElementById('cefr-result-section').style.display = 'none';
+            document.getElementById('cefr-quiz-section').style.display = 'block';
+
+            renderCefrQuestion();
+            document.getElementById('mainContentScroll').scrollTop = 0;
+        };
+
+        function renderCefrQuestion() {
+            const state = window.cefrState;
+            const qItem = state.questions[state.currentIndex];
+            const total = state.questions.length;
+
+            state.selectedChoiceIdx = null;
+            state.assembledChunks = [];
+            state.isAnswered = false;
+
+            // 進行度 & ヘッダー更新
+            document.getElementById('cefr-progress-text').innerText = `進行度: ${state.currentIndex + 1} / ${total} 問`;
+            document.getElementById('cefr-progress-bar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+            document.getElementById('cefr-set-indicator').innerText = qItem.setTitle;
+
+            // ブックマーク状態反映
+            updateCefrBookmarkButtonUI(isCefrBookmarked(qItem.qId));
+
+            // UI初期化
+            document.getElementById('cefr-step1-audio').style.display = 'none';
+            document.getElementById('cefr-step2-chunk').style.display = 'none';
+            document.getElementById('cefr-step3-casual').style.display = 'none';
+            document.getElementById('cefr-choices-area').style.display = 'none';
+            document.getElementById('cefr-feedback-box').style.display = 'none';
+            document.getElementById('btn-cefr-next').style.display = 'none';
+
+            const checkBtn = document.getElementById('btn-cefr-check');
+            checkBtn.style.display = 'block';
+            checkBtn.disabled = true;
+
+            if (qItem.step === 1) {
+                const data = qItem.data;
+                document.getElementById('cefr-step-tag').innerText = "STEP 1 • 1-Second Reaction Quiz (リスニング瞬発応答)";
+                document.getElementById('cefr-mission-text').innerHTML = `<strong>🎯 学習者ミッション:</strong><br>${window.escapeHTML(data.mission)}`;
+
+                document.getElementById('cefr-step1-audio').style.display = 'block';
+                const scriptBox = document.getElementById('cefr-script-box');
+                scriptBox.style.display = 'none';
+                scriptBox.innerHTML = `<strong>🗣️ 音声スクリプト:</strong><br>"${window.escapeHTML(data.script)}"<br><span style="color:var(--text-muted); font-size:0.88rem;">(${window.escapeHTML(data.scriptJa)})</span>`;
+                document.getElementById('btn-toggle-script').innerText = "👁️ スクリプト表示";
+
+                renderCefrChoices(data.choices);
+                setTimeout(() => playCefrTTS(), 400);
+
+            } else if (qItem.step === 2) {
+                const data = qItem.data;
+                document.getElementById('cefr-step-tag').innerText = "STEP 2 • Chunk Assembling (語順チャンク組み立て)";
+                document.getElementById('cefr-mission-text').innerHTML = `<strong>🎯 状況ミッション:</strong><br>${window.escapeHTML(data.mission)}`;
+
+                document.getElementById('cefr-step2-chunk').style.display = 'block';
+                renderCefrChunkUI(data.chunks);
+
+            } else if (qItem.step === 3) {
+                const data = qItem.data;
+                document.getElementById('cefr-step-tag').innerText = "STEP 3 • Nuance Upgrade (ニュアンス洗練)";
+                document.getElementById('cefr-mission-text').innerHTML = `<strong>🎯 状況ミッション:</strong><br>${window.escapeHTML(data.mission)}`;
+
+                document.getElementById('cefr-step3-casual').style.display = 'block';
+                document.getElementById('cefr-casual-sentence').innerText = `"${data.casual}"`;
+
+                renderCefrChoices(data.choices);
+            }
+        }
+
+        window.playCefrTTS = function() {
+            const qItem = window.cefrState.questions[window.cefrState.currentIndex];
+            if (qItem && qItem.step === 1 && qItem.data) {
+                window.speakTextByActor(qItem.data.script, 'A', false);
+            }
+        };
+
+        window.toggleCefrScript = function() {
+            const box = document.getElementById('cefr-script-box');
+            const btn = document.getElementById('btn-toggle-script');
+            const isHidden = box.style.display === 'none';
+            box.style.display = isHidden ? 'block' : 'none';
+            btn.innerText = isHidden ? '🙈 スクリプトを隠す' : '👁️ スクリプト表示';
+        };
+
+        function renderCefrChoices(choices) {
+            const area = document.getElementById('cefr-choices-area');
+            area.style.display = 'flex';
+            area.innerHTML = '';
+
+            choices.forEach((c, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'topik-choice-btn';
+                btn.innerHTML = `
+                    <div style="font-weight: 600; font-size: 1.05rem;">${idx + 1}. ${window.escapeHTML(c.text)}</div>
+                    <div class="choice-ja-sub" style="display: none; font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">(${window.escapeHTML(c.ja)})</div>
+                `;
+                btn.onclick = () => {
+                    if (window.cefrState.isAnswered) return;
+                    window.cefrState.selectedChoiceIdx = idx;
+                    Array.from(area.children).forEach((b, i) => b.classList.toggle('selected', i === idx));
+                    document.getElementById('btn-cefr-check').disabled = false;
+                };
+                area.appendChild(btn);
+            });
+        }
+
+        function renderCefrChunkUI(chunks) {
+            const dropzone = document.getElementById('cefr-chunk-dropzone');
+            const pool = document.getElementById('cefr-chunk-pool');
+            dropzone.innerHTML = '<span class="chunk-placeholder">下の単語ブロックを正しい語順でクリックしてください</span>';
+            pool.innerHTML = '';
+
+            chunks.forEach((chunkText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'chunk-btn';
+                btn.innerText = chunkText;
+                btn.dataset.idx = idx;
+                btn.onclick = () => selectCefrChunk(idx, chunkText, btn);
+                pool.appendChild(btn);
+            });
+        }
+
+        function selectCefrChunk(idx, text, poolBtn) {
+            if (window.cefrState.isAnswered) return;
+            poolBtn.disabled = true;
+            window.cefrState.assembledChunks.push({ idx, text, poolBtn });
+            updateCefrDropzone();
+        }
+
+        window.resetCefrChunks = function() {
+            if (window.cefrState.isAnswered) return;
+            window.cefrState.assembledChunks.forEach(item => {
+                item.poolBtn.disabled = false;
+            });
+            window.cefrState.assembledChunks = [];
+            updateCefrDropzone();
+        };
+
+        function updateCefrDropzone() {
+            const dropzone = document.getElementById('cefr-chunk-dropzone');
+            const chunks = window.cefrState.assembledChunks;
+            const qItem = window.cefrState.questions[window.cefrState.currentIndex];
+            dropzone.innerHTML = '';
+
+            if (chunks.length === 0) {
+                dropzone.innerHTML = '<span class="chunk-placeholder">下の単語ブロックを正しい語順でクリックしてください</span>';
+                document.getElementById('btn-cefr-check').disabled = true;
+                return;
+            }
+
+            chunks.forEach((item, pos) => {
+                const chip = document.createElement('button');
+                chip.className = 'chunk-btn in-zone';
+                chip.innerText = item.text;
+                chip.title = 'クリックして取り消す';
+                chip.onclick = () => {
+                    if (window.cefrState.isAnswered) return;
+                    item.poolBtn.disabled = false;
+                    window.cefrState.assembledChunks.splice(pos, 1);
+                    updateCefrDropzone();
+                };
+                dropzone.appendChild(chip);
+            });
+
+            const totalRequired = qItem.data.answer.length;
+            document.getElementById('btn-cefr-check').disabled = (chunks.length !== totalRequired);
+        }
+
+        window.checkCefrAnswer = function() {
+            const state = window.cefrState;
+            if (state.isAnswered) return;
+            state.isAnswered = true;
+
+            const qItem = state.questions[state.currentIndex];
+            const fbBox = document.getElementById('cefr-feedback-box');
+            let isCorrect = false;
+            let feedbackHtml = '';
+
+            if (qItem.step === 1 || qItem.step === 3) {
+                const stepData = qItem.data;
+                const chosenIdx = state.selectedChoiceIdx;
+                isCorrect = stepData.choices[chosenIdx].isCorrect;
+
+                const area = document.getElementById('cefr-choices-area');
+                Array.from(area.children).forEach((btn, i) => {
+                    btn.querySelector('.choice-ja-sub').style.display = 'block';
+                    if (stepData.choices[i].isCorrect) {
+                        btn.classList.add('correct-choice');
+                    } else if (i === chosenIdx) {
+                        btn.classList.add('incorrect-choice');
+                    }
+                });
+
+                if (qItem.step === 1) {
+                    document.getElementById('cefr-script-box').style.display = 'block';
+                    document.getElementById('btn-toggle-script').innerText = '🙈 スクリプトを隠す';
+                }
+
+                const correctChoice = stepData.choices.find(c => c.isCorrect);
+                window.speakTextByActor(correctChoice.text, 'B', false);
+
+                feedbackHtml = `
+                    <div style="font-weight: bold; font-size: 1.15rem; margin-bottom: 8px;">
+                        ${isCorrect ? '🎯 正解です！素晴らしいビジネスセンスです。' : '❌ 惜しい！より適切なビジネス表現を確認しましょう。'}
+                    </div>
+                    <div><strong>💡 出題意図・解説:</strong><br>${window.escapeHTML(stepData.intent)}</div>
+                `;
+
+            } else if (qItem.step === 2) {
+                const stepData = qItem.data;
+                const userSentence = state.assembledChunks.map(c => c.text).join(' ');
+                const correctSentence = stepData.answer.join(' ');
+                isCorrect = (userSentence === correctSentence);
+
+                window.speakTextByActor(correctSentence, 'A', false);
+
+                feedbackHtml = `
+                    <div style="font-weight: bold; font-size: 1.15rem; margin-bottom: 8px;">
+                        ${isCorrect ? '🎯 完璧な語順です！' : '❌ 語順が異なります。正しい配列を確認しましょう。'}
+                    </div>
+                    <div style="background: var(--card-bg); padding: 12px; border-radius: 8px; margin-bottom: 10px; border: 1px solid var(--border);">
+                        <strong>👉 正解の英文:</strong> <span style="color: var(--primary); font-weight: bold;">${window.escapeHTML(correctSentence)}.</span><br>
+                        <span style="font-size: 0.9rem; color: var(--text-muted);">(${window.escapeHTML(stepData.meaningJa)})</span>
+                    </div>
+                    <div><strong>💡 出題意図・解説:</strong><br>${window.escapeHTML(stepData.intent)}</div>
+                `;
+            }
+
+            state.results.push({
+                qId: qItem.qId,
+                step: qItem.step,
+                setTitle: qItem.setTitle,
+                isCorrect: isCorrect
+            });
+
+            fbBox.className = `cefr-feedback-box ${isCorrect ? 'correct' : 'incorrect'}`;
+            fbBox.innerHTML = feedbackHtml;
+            fbBox.style.display = 'block';
+
+            document.getElementById('btn-cefr-check').style.display = 'none';
+            const nextBtn = document.getElementById('btn-cefr-next');
+            nextBtn.style.display = 'block';
+            nextBtn.innerText = (state.currentIndex < state.questions.length - 1) ? '次の問題へ ➔' : '結果サマリーを見る 🎉';
+        };
+
+        window.nextCefrQuestion = function() {
+            if (window.cefrState.currentIndex < window.cefrState.questions.length - 1) {
+                window.cefrState.currentIndex++;
+                renderCefrQuestion();
+                document.getElementById('mainContentScroll').scrollTop = 0;
+            } else {
+                showCefrResult();
+            }
+        };
+
+        function showCefrResult() {
+            const state = window.cefrState;
+            const lvlUpper = state.level.toUpperCase();
+            const correctCount = state.results.filter(r => r.isCorrect).length;
+            const totalCount = state.results.length;
+
+            document.getElementById('cefr-quiz-section').style.display = 'none';
+            document.getElementById('cefr-result-section').style.display = 'block';
+            document.getElementById('cefr-result-title').innerText = `LEVEL ${lvlUpper} トレーニング完了！`;
+            document.getElementById('cefr-result-score').innerText = `${correctCount} / ${totalCount} 正解`;
+
+            const stepNames = {
+                1: "STEP 1: 1-Second Reaction Quiz",
+                2: "STEP 2: Chunk Assembling",
+                3: "STEP 3: Nuance Upgrade"
+            };
+
+            let summaryHtml = '';
+            state.results.forEach((r, idx) => {
+                const bmMark = isCefrBookmarked(r.qId) ? '🔖 ' : '';
+                summaryHtml += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: ${idx < state.results.length - 1 ? '1px solid var(--border)' : 'none'}; gap: 10px;">
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.95rem;">${bmMark}Q${idx + 1}. ${stepNames[r.step]}</div>
+                            <div style="font-size: 0.82rem; color: var(--text-muted);">${window.escapeHTML(r.setTitle)}</div>
+                        </div>
+                        <span style="font-weight: bold; white-space: nowrap; color: ${r.isCorrect ? 'var(--success-text)' : 'var(--danger-text)'};">
+                            ${r.isCorrect ? '✅ 正解' : '❌ 要復習'}
+                        </span>
+                    </div>
+                `;
+            });
+            document.getElementById('cefr-result-summary').innerHTML = summaryHtml;
+
+            if (window.currentUser) {
+                const unitKey = `cefr_${state.level}_${state.mode}_${state.category}`;
+                window.completedUnits.add(unitKey);
+                window.saveUserData();
+            }
+        }
+
+        window.retryCefrExam = function() {
+            window.startCefrExam();
         };
 
         // ==========================================
@@ -2152,8 +3040,18 @@
 
             window.activeTab = sectionId; 
             document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-            if(window.event && window.event.currentTarget && window.event.currentTarget.classList) {
-                window.event.currentTarget.classList.add('active');
+            const navMap = {
+                dashboard: 'nav-dashboard',
+                topik_integrated: 'nav-topik-integrated',
+                vocab_eng: 'nav-vocab-eng',
+                bookmarks_eng: 'nav-bookmarks-eng',
+                vocab_kor: 'nav-vocab-kor',
+                bookmarks_kor: 'nav-bookmarks-kor',
+                ai_conv: 'nav-ai-conv',
+                admin_panel: 'nav-admin'
+            };
+            if (navMap[sectionId] && document.getElementById(navMap[sectionId])) {
+                document.getElementById(navMap[sectionId]).classList.add('active');
             }
             document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
             
@@ -2426,9 +3324,9 @@
         };
 
         window.updateOverallProgress = function() {
-            const total = (window.coursesData || []).length; 
+            const total = (window.coursesData || []).length + 4;
             const count = window.completedUnits.size; 
-            const percent = total > 0 ? Math.round((count / total) * 100) : 0;
+            const percent = total > 0 ? Math.min(100, Math.round((count / total) * 100)) : 0;
             document.getElementById('overallProgressBar').style.width = percent + '%'; 
             document.getElementById('overallProgressText').innerText = `${percent}% (${count}/${total})`;
         };
@@ -2549,6 +3447,10 @@
         window.startTypingTest = function(type) {
             currentTestType = type;
             document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            const tMap = { numbers: 'nav-test-num', dates: 'nav-test-date', times: 'nav-test-time' };
+            if (tMap[type] && document.getElementById(tMap[type])) {
+                document.getElementById(tMap[type]).classList.add('active');
+            }
             
             if(window.innerWidth <= 768) {
                 document.getElementById('appSidebar').classList.remove('open');
